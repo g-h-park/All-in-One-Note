@@ -1,0 +1,12 @@
+/bin/
+/dist/
+*.tmp
+*.user
+.vs/
+/Notes/
+/Projects/
+*.log
+INSTRUCTIONS.md
+.permissions/
+.last
+.lock
