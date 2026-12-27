@@ -39,6 +39,69 @@ namespace AllInOneNote {
         static void Click(Window w,string id) {
             ((Button)w.FindName(id)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         }
+        static void ThemeFrame(Window w,string name) {
+            // Wait for the same debounced document repaint that the slider uses.
+            var frame=new DispatcherFrame();
+            var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(165)};
+            timer.Tick+=delegate {timer.Stop();frame.Continue=false;};
+            timer.Start();Dispatcher.PushFrame(frame);Frame(w,name);
+        }
+        static void Design(Window w,Vault vault) {
+            foreach(string c in Look.Colors) {
+                double h,s,v;Palette.Components(Palette.Parse(c),out h,out s,out v);
+                Check(Palette.Hex(Palette.Hsv(h,s,v))==c,"HSV "+c);
+            }
+            foreach(string bg in new[]{"#FFFFFF","#000000","#787878","#FF00EC","#A1FFEA"}) {
+                var p=new Palette(new Look{Page=bg,Text=bg,Accent=bg},false);
+                Check(Palette.Ratio(p.Ink.Color,p.Paper.Color)>=4.5 &&
+                      Palette.Ratio(p.ActionInk.Color,p.Accent.Color)>=4.5,"readable text "+bg);
+            }
+            var side=(Border)w.FindName("Sidebar");
+            Click(w,"Focus");Check(side.Visibility==Visibility.Collapsed,"focus mode");
+            Click(w,"Focus");Click(w,"Appearance");
+            Check(((Border)w.FindName("Design")).IsVisible,"open design panel");
+            Click(w,"Base2");Click(w,"Swatch5");
+            ThemeFrame(w,"dark");
+            Check(Palette.Current.Options.Mode==2 && Palette.Current.Options.Accent==Look.Colors[5],"switch to dark and lime");
+            double beforeW=w.Width,beforeH=w.Height;
+            w.Width=w.MinWidth;w.Height=w.MinHeight;
+            Frame(w,"compact");
+            var prefs=(ScrollViewer)w.FindName("Preferences");
+            Check(prefs.ScrollableHeight>0 && ((Button)w.FindName("ApplyLook")).ActualWidth>110,"compact settings scroll and save");
+            w.Width=beforeW;w.Height=beforeH;
+            var hex=(TextBox)w.FindName("Hex");
+            hex.Text="#00XZ";
+            Check(!((Button)w.FindName("ApplyLook")).IsEnabled,"invalid hex rejected");
+            hex.Text="e575aa";
+            Check(Palette.Current.Options.Accent=="#E575AA","direct hex");
+            ((Slider)w.FindName("Hue")).Value=190;
+            ((Slider)w.FindName("Saturation")).Value=80;
+            ((Slider)w.FindName("Brightness")).Value=92;
+            Check(hex.Text==Palette.Hex(Palette.Hsv(190,80,92)) && hex.Text==Palette.Current.Options.Accent,"live color sliders");
+            Click(w,"TypeTab");Click(w,"Orbit");Click(w,"Dense");
+            ((Slider)w.FindName("Size")).Value=18;
+            ((Slider)w.FindName("Leading")).Value=1.85;
+            ((Slider)w.FindName("Measure")).Value=660;
+            ThemeFrame(w,"type");
+            var a=Palette.Current.Options;
+            Check(a.Dense && a.Art==1 && a.Measure==660 && a.Size==18 && a.Leading==1.85,"typography and layout preview");
+            Click(w,"Revert");
+            Check(!File.Exists(vault.LookFile) && Palette.Current.Options.Mode==0 && Palette.Current.Options.Size==16,"cancel restores defaults without writing");
+            Click(w,"Appearance");Click(w,"Base1");Click(w,"Swatch3");Click(w,"TypeTab");Click(w,"Orbit");Click(w,"Dense");
+            ((Slider)w.FindName("Size")).Value=15;Click(w,"ApplyLook");
+            a=Look.Read(vault);
+            Check(a.Mode==1 && a.Accent==Look.Colors[3] && a.Dense && a.Art==1 && a.Size==15,"reload saved theme");
+            ThemeFrame(w,"paper");
+            Click(w,"Appearance");Click(w,"ResetLook");Click(w,"ApplyLook");
+            Check(Look.Read(vault).Accent==Look.Colors[0] && Look.Read(vault).Mode==0,"reset saved theme");
+            vault.WriteLook("{bad");
+            Check(Look.Read(vault).Accent==Look.Colors[0],"invalid settings fallback");
+            new Look{Nav="#050607",Page="#E1D1C1",Text="#002248",Face="Malgun Gothic"}.Save(vault);
+            var custom=Look.Read(vault);
+            Check(custom.Nav=="#050607" && custom.Page=="#E1D1C1" && custom.Face=="Malgun Gothic" &&
+                  Palette.Hex(new Palette(custom,false).Body.Color)=="#002248","custom surface and text colors and font persist");
+            new Look().Save(vault);
+        }
         static void Protocol(string root,bool ro) {
             var start=new ProcessStartInfo("bin\\AllInOneNote.exe","--mcp --vault \""+root+"\""+(ro?" --read-only":"")){
                 UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,CreateNoWindow=true,StandardOutputEncoding=new UTF8Encoding(false)
@@ -124,10 +187,14 @@ namespace AllInOneNote {
                 var desk=new Desk(v,false);var window=desk.View;
                 window.ShowActivated=false;window.ShowInTaskbar=false;window.WindowStartupLocation=WindowStartupLocation.Manual;
                 window.Left=-12000;window.Top=-12000;
-                window.Show();Frame(window,"reader");
+                window.Show();Frame(window,"reader");Design(window,v);
                 Click(window,"Edit");
                 var editor=(TextBox)window.FindName("Editor");
-                editor.AppendText("\n\nUI 저장 확인");Click(window,"Preview");
+                editor.AppendText("\n\nUI 저장 확인");
+                var draft=editor.Text;
+                Click(window,"Appearance");Click(window,"Base2");Click(window,"Revert");
+                Check(editor.Text==draft,"theme preview preserves current draft");
+                Click(window,"Preview");
                 Check(Vault.Read(v.Note(Vault.DefaultProject,Vault.Welcome)).Contains("UI 저장 확인"),"UI save");
                 Click(window,"Instructions");Click(window,"Edit");window.Width=855;window.Height=600;Frame(window,"editor");
                 Check(editor.Text.Contains("가정"),"shared instructions");

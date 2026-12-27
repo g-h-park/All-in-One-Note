@@ -15,7 +15,9 @@ namespace AllInOneNote {
             var b=(SolidColorBrush)new BrushConverter().ConvertFromString(hex);
             b.Freeze(); return b;
         }
-        static readonly Brush ink=Color("#2B3C38"),green=Color("#106552"),dim=Color("#697F77"),line=Color("#E2EAE6"),soft=Color("#F1F6F3");
+        static Palette theme {get{return Palette.Current;}}
+        static double size {get{return theme.Options.Size;}}
+        static double leading {get{return Math.Round(size*theme.Options.Leading,1);}}
         static readonly FontFamily mono=new FontFamily("Cascadia Mono, Consolas, Malgun Gothic");
         static readonly Regex SpanRx=new Regex(@"(`[^`\n]+`|\*\*[^*\n]+\*\*|!?\[[^\]\n]{0,400}\]\([^) \n]{1,2000}\))");
         static readonly Regex ImageRx=new Regex(@"^!\[([^\]]*)\]\(assets/([^/\\)]+)\)$");
@@ -32,7 +34,7 @@ namespace AllInOneNote {
             foreach(string token in SpanRx.Split(s)) {
                 if(token=="") continue;
                 if(token.Length>=3 && token[0]=='`' && token.EndsWith("`")) {
-                    para.Inlines.Add(new Run(token.Substring(1,token.Length-2)){FontFamily=mono,Foreground=green,Background=soft});
+                    para.Inlines.Add(new Run(token.Substring(1,token.Length-2)){FontFamily=mono,Foreground=theme.Link,FontWeight=FontWeights.SemiBold,FontSize=size*.92});
                 } else if(token.Length>4 && token.StartsWith("**") && token.EndsWith("**")) {
                     para.Inlines.Add(new Bold(new Run(token.Substring(2,token.Length-4))));
                 } else if((token.StartsWith("[")||token.StartsWith("![")) && token.Contains("](") && token.EndsWith(")")) {
@@ -45,7 +47,7 @@ namespace AllInOneNote {
                     }
                     bool local=path!=null && File.Exists(path);
                     if(local || (Uri.TryCreate(url,UriKind.Absolute,out uri) && (uri.Scheme=="https"||uri.Scheme=="http") && !url.Contains("\""))) {
-                        var link=new Hyperlink(new Run(local?"첨부  ·  "+label:label)){Foreground=green,ToolTip=local?"폴더에서 보기":url};
+                        var link=new Hyperlink(new Run(local?"첨부  ·  "+label:label)){Foreground=theme.Link,ToolTip=local?"폴더에서 보기":url};
                         link.Click+=delegate {Open(local?path:url,local);};
                         para.Inlines.Add(link);
                     } else para.Inlines.Add(new Run(token));
@@ -53,11 +55,11 @@ namespace AllInOneNote {
             }
         }
         static Paragraph Para() {
-            return new Paragraph {Margin=new Thickness(0,0,0,9),LineHeight=26};
+            return new Paragraph {Margin=new Thickness(0,0,0,10),LineHeight=leading};
         }
         static void Code(FlowDocument doc,string title,string code) {
-            var p=Para(); p.Background=soft; p.Padding=new Thickness(15,10,15,12); p.FontFamily=mono; p.FontSize=14; p.LineHeight=23;
-            if(title!="") p.Inlines.Add(new Run(title+"\n"){FontWeight=FontWeights.Bold,Foreground=green,FontSize=12});
+            var p=Para(); p.Background=theme.Soft; p.Padding=new Thickness(15,10,15,12); p.FontFamily=mono; p.FontSize=size*.92; p.LineHeight=leading*.94;
+            if(title!="") p.Inlines.Add(new Run(title+"\n"){FontWeight=FontWeights.Bold,Foreground=theme.Link,FontSize=12});
             p.Inlines.Add(new Run(code)); doc.Blocks.Add(p);
         }
         static bool Picture(FlowDocument doc,Vault v,string project,Match m) {
@@ -83,17 +85,17 @@ namespace AllInOneNote {
             } catch {return false;}
         }
         static void Row(TableRowGroup rows,string lineText,bool heading,Vault v,string project) {
-            var tr=new TableRow {Background=heading?soft:Brushes.White,FontWeight=heading?FontWeights.SemiBold:FontWeights.Normal};
+            var tr=new TableRow {Background=heading?theme.Soft:theme.Paper,FontWeight=heading?FontWeights.SemiBold:FontWeights.Normal};
             foreach(string cell in lineText.Trim().Trim('|').Split('|').Take(24)) {
-                var para=Para(); para.Margin=new Thickness(); para.LineHeight=23;
+                var para=Para(); para.Margin=new Thickness(); para.LineHeight=leading*.89;
                 Inline(para,cell.Trim(),v,project);
-                tr.Cells.Add(new TableCell(para){BorderThickness=new Thickness(0,0,0,1),BorderBrush=line,Padding=new Thickness(9,6,9,6)});
+                tr.Cells.Add(new TableCell(para){BorderThickness=new Thickness(0,0,0,1),BorderBrush=theme.Line,Padding=new Thickness(15,8,15,8)});
             }
             rows.Rows.Add(tr);
         }
         public static FlowDocument Render(Vault v,string project,string body) {
-            var doc=new FlowDocument {PagePadding=new Thickness(39,0,33,32),FontFamily=new FontFamily("Segoe UI, Malgun Gothic"),
-                FontSize=15.5,Foreground=ink,TextAlignment=TextAlignment.Left};
+            var doc=new FlowDocument {PagePadding=new Thickness(0,15,8,32),FontFamily=theme.Options.Family(),
+                FontSize=size,Foreground=theme.Body,TextAlignment=TextAlignment.Left};
             if (String.IsNullOrWhiteSpace(body)) body="아직 기록이 없습니다. 편집을 누르거나 아래에서 첫 스크랩을 추가하세요.";
             if(body.Length>320000) body=Vault.Slice(body,0,320000)+"\n\n**긴 노트의 앞부분만 표시합니다. 편집 모드에서 전체 내용을 확인하세요.**";
             string[] lines=body.Replace("\r","").Split('\n');
@@ -106,7 +108,7 @@ namespace AllInOneNote {
                     while(++i<lines.Length && !lines[i].Trim().StartsWith(tag)) {}
                     string data=String.Join("\n",lines,start,i-start);
                     string lang=tag=="$$"?"LaTeX":t.Substring(3);
-                    byte[] chart=lang=="chart"?Charts.Draw(data):null;
+                    byte[] chart=lang=="chart"?Charts.Draw(data,true):null;
                     if(chart!=null) {
                         var pic=new Image{Source=Charts.Bitmap(chart),Stretch=Stretch.Uniform,MaxWidth=900,ToolTip=data};
                         doc.Blocks.Add(new BlockUIContainer(pic){Margin=new Thickness(0,6,0,14)});
@@ -114,7 +116,7 @@ namespace AllInOneNote {
                     continue;
                 }
                 if(t.Contains("|") && i+1<lines.Length && SepRx.IsMatch(lines[i+1])) {
-                    var table=new Table {CellSpacing=0,Margin=new Thickness(0,3,0,15),FontSize=14.5};
+                    var table=new Table {CellSpacing=0,Margin=new Thickness(0,3,0,15),FontSize=size*.93};
                     var rows=new TableRowGroup(); table.RowGroups.Add(rows);
                     Row(rows,t,true,v,project); i++;
                     while(i+1<lines.Length && lines[i+1].Contains("|")) Row(rows,lines[++i],false,v,project);
@@ -125,17 +127,17 @@ namespace AllInOneNote {
                 if(img.Success && Picture(doc,v,project,img)) continue;
                 if(h.Success) {
                     int level=h.Groups[1].Length;
-                    p.FontWeight=FontWeights.Bold; p.Foreground=Color("#193E33");p.FontSize=level==1?24:level==2?21:17;
-                    p.LineHeight=p.FontSize+9;p.Margin=new Thickness(0,doc.Blocks.Count==0?3:15,0,9);
+                    p.FontWeight=FontWeights.Bold; p.Foreground=theme.Ink;p.FontSize=level==1?size*1.56:level==2?size*1.3:size*1.13;
+                    p.LineHeight=p.FontSize+9;p.Margin=new Thickness(0,doc.Blocks.Count==0?2:16,0,11);
                     s=h.Groups[2].Value;
                 } else if(t=="---" || t=="***") {
-                    p.BorderBrush=line;p.BorderThickness=new Thickness(0,1,0,0);p.LineHeight=1;p.FontSize=1;
+                    p.BorderBrush=theme.Line;p.BorderThickness=new Thickness(0,1,0,0);p.LineHeight=1;p.FontSize=1;
                     p.Margin=new Thickness(0,15,0,8);s="";
                 } else if(Meta.IsMatch(t)) {
-                    p.FontSize=12.5;p.Foreground=dim;p.FontWeight=FontWeights.SemiBold;
+                    p.FontSize=12.5;p.Foreground=theme.Dim;p.FontWeight=FontWeights.SemiBold;
                 } else if(t.StartsWith(">")) {
-                    p.BorderBrush=Color("#5AA687");p.BorderThickness=new Thickness(3,0,0,0);
-                    p.Padding=new Thickness(14,9,12,9);p.Background=soft;p.FontSize=14.5;s=t.Substring(1).TrimStart();
+                    p.BorderBrush=theme.Accent;p.BorderThickness=new Thickness(3,0,0,0);
+                    p.Padding=new Thickness(16,10,14,10);p.Background=theme.Tint;p.FontSize=size*.94;s=t.Substring(1).TrimStart();
                 } else if(t.StartsWith("- ") || t.StartsWith("* ")) {
                     p.Margin=new Thickness(18,0,0,6);p.TextIndent=-17;
                     s=t.Substring(2);

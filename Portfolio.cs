@@ -16,7 +16,8 @@ using System.Drawing.Imaging;
 namespace AllInOneNote {
     public static class Charts {
         // One unit per plot. Data stays editable in the Markdown fence.
-        public static byte[] Draw(string text) {
+        static D.Color ToDrawing(System.Windows.Media.Color c){return D.Color.FromArgb(c.R,c.G,c.B);}
+        public static byte[] Draw(string text,bool screen=false) {
             string[] lines=text.Replace("\r","").Trim().Split('\n');
             if(lines.Length<2 || lines.Length>25 || lines[0].Length>90)return null;
             var bars=new List<KeyValuePair<string,double>>();
@@ -36,15 +37,15 @@ namespace AllInOneNote {
             using(var g=D.Graphics.FromImage(canvas))
             using(var title=new D.Font("Malgun Gothic",18,D.FontStyle.Bold,D.GraphicsUnit.Pixel))
             using(var font=new D.Font("Malgun Gothic",15,D.FontStyle.Regular,D.GraphicsUnit.Pixel))
-            using(var ink=new D.SolidBrush(D.Color.FromArgb(29,61,52)))
-            using(var pos=new D.SolidBrush(D.Color.FromArgb(27,117,90)))
+            using(var ink=new D.SolidBrush(screen?ToDrawing(Palette.Current.Ink.Color):D.Color.FromArgb(29,34,47)))
+            using(var pos=new D.SolidBrush(screen?ToDrawing(Palette.Readable(Palette.Current.Accent.Color,Palette.Current.Soft.Color,3)):D.Color.FromArgb(34,81,238)))
             using(var neg=new D.SolidBrush(D.Color.FromArgb(174,83,41)))
-            using(var border=new D.Pen(D.Color.FromArgb(163,184,174),1))
+            using(var border=new D.Pen(screen?ToDrawing(Palette.Current.Thumb.Color):D.Color.FromArgb(177,183,194),1))
             using(var fmt=new D.StringFormat{Trimming=D.StringTrimming.EllipsisCharacter,FormatFlags=D.StringFormatFlags.NoWrap,LineAlignment=D.StringAlignment.Center})
             using(var stream=new MemoryStream()) {
                 g.ScaleTransform(2,2);
                 g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-                g.Clear(D.Color.FromArgb(245,249,247));g.DrawString(lines[0],title,ink,new D.RectangleF(21,9,850,32),fmt);
+                g.Clear(screen?ToDrawing(Palette.Current.Soft.Color):D.Color.FromArgb(246,247,250));g.DrawString(lines[0],title,ink,new D.RectangleF(21,9,850,32),fmt);
                 g.DrawLine(border,zero,49,zero,height-18);
                 for(int i=0;i<bars.Count;i++) {
                     var b=bars[i];float y=53+i*41, x=xpos(b.Value);
@@ -129,10 +130,10 @@ namespace AllInOneNote {
 <meta name='viewport' content='width=device-width,initial-scale=1'>
 <meta http-equiv=""Content-Security-Policy"" content=""default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'"">
 <title>Portfolio</title><style>
-@page{size:A4;margin:17mm}body{margin:48px auto;padding:0 22px;max-width:820px;color:#23342f;font:15px/1.75 'Segoe UI','Malgun Gothic',sans-serif;overflow-wrap:anywhere}
-header{border-bottom:3px solid #155d4b;padding:0 0 20px}h1{margin:0;font-size:32px;letter-spacing:-.6px}article{padding:26px 0;border-bottom:1px solid #ccd8d3}
-.project,strong{color:#156451;font-weight:650}.project{font-size:13px}h2{margin:0 0 14px;font-size:24px}h3{font-size:16px;margin:17px 0 2px}h2,h3,.project{break-after:avoid}p{margin:4px 0}strong{margin-right:10px}
-table{width:100%;border-collapse:collapse;margin:14px 0}td{border-bottom:1px solid #dbe3df;padding:7px}tr:first-child,pre{background:#f3f7f5}pre{padding:12px;white-space:pre-wrap}
+@page{size:A4;margin:17mm}body{margin:48px auto;padding:0 22px;max-width:820px;color:#191c24;font:15px/1.75 'Segoe UI','Malgun Gothic',sans-serif;overflow-wrap:anywhere}
+header{border-bottom:3px solid #2456ff;padding:0 0 20px}h1{margin:0;font-size:32px;letter-spacing:-.6px}article{padding:26px 0;border-bottom:1px solid #d7dbe5}
+.project,strong{color:#2047c6;font-weight:650}.project{font-size:13px}h2{margin:0 0 14px;font-size:24px}h3{font-size:16px;margin:17px 0 2px}h2,h3,.project{break-after:avoid}p{margin:4px 0}strong{margin-right:10px}
+table{width:100%;border-collapse:collapse;margin:14px 0}td{border-bottom:1px solid #dee1e9;padding:7px}tr:first-child,pre{background:#f5f6fa}pre{padding:12px;white-space:pre-wrap}
 img{max-width:100%;max-height:470px}figure{margin:16px 0;break-inside:avoid}tr{break-inside:avoid}
 @media print{body{margin:0;padding:0;font-size:10.5pt}h1{font-size:23pt}h2{font-size:16pt}article{padding:16px 0}}
 </style><body><header><h1>");
@@ -146,7 +147,7 @@ img{max-width:100%;max-height:470px}figure{margin:16px 0;break-inside:avoid}tr{b
             Save();
             var form=new StackPanel();var dlg=Dialog("포트폴리오 · CV",580,form);
             form.Children.Add(new TextBlock{Text="내보낼 이력을 선택하세요. 다른 프로젝트의 이력도 함께 볼 수 있습니다.",Foreground=muted,TextWrapping=TextWrapping.Wrap});
-            var title=new TextBox{Text="Portfolio",BorderThickness=new Thickness(1),BorderBrush=Markdown.Color("#CBD9D2"),Margin=new Thickness(0,14,0,12),Padding=new Thickness(9,7,9,7),ToolTip="내보낼 문서 제목 또는 이름",MaxLength=100};
+            var title=new TextBox{Text="Portfolio",BorderThickness=new Thickness(1),BorderBrush=Palette.Current.Line,Margin=new Thickness(0,14,0,12),Padding=new Thickness(9,7,9,7),ToolTip="내보낼 문서 제목 또는 이름",MaxLength=100};
             form.Children.Add(title);
             var list=new StackPanel();
             var rows=new List<CheckBox>();

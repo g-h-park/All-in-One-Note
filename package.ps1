@@ -31,6 +31,7 @@ Write-AllInOneNoteBundle 'All-in-One-Note-Windows.zip' @{
     'AllInOneNote.exe'='bin/AllInOneNote.exe'
     'README.md'='README.md'
     'reader.png'='reader.png'
+    'design.png'='design.png'
     'AI/All-in-One-Note-ChatGPT.zip'='dist/All-in-One-Note-ChatGPT.zip'
     'AI/All-in-One-Note-Claude.mcpb'='dist/All-in-One-Note-Claude.mcpb'
 }

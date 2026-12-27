@@ -142,7 +142,7 @@ namespace AllInOneNote {
             Map p=request.ContainsKey("params")?request["params"] as Map:new Map();
             if(p==null) return Failure(id,-32602,"Invalid params");
             object result;
-            var info=new {name="all-in-one-note",version="0.2.0"};
+            var info=new {name="all-in-one-note",version="0.3.0"};
             var capabilities=new {tools=new {listChanged=false}};
             switch(method) {
                 case "initialize":

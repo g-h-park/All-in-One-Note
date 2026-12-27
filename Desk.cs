@@ -16,7 +16,7 @@ using System.Collections.Generic;
 using System.Threading;
 [assembly: AssemblyTitle("All in One Note")]
 [assembly: AssemblyProduct("All in One Note")]
-[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
 
 namespace AllInOneNote {
     public static class Program {
@@ -49,11 +49,13 @@ namespace AllInOneNote {
         IntPtr handle;
         bool hotV,hotS;
         System.Windows.Forms.NotifyIcon notify;
+        System.Drawing.Icon notifyIcon;
         readonly DispatcherTimer autosave=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(650)};
         readonly DispatcherTimer poll=new DispatcherTimer{Interval=TimeSpan.FromSeconds(2)};
         readonly DispatcherTimer popupTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3.2)};
         readonly DispatcherTimer filter=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(200)};
-        static readonly Brush teal=Markdown.Color("#166454"),muted=Markdown.Color("#697C75");
+        static Brush accent {get{return Palette.Current.Link;}}
+        static Brush muted {get{return Palette.Current.Dim;}}
         T Find<T>(string name) where T:FrameworkElement {return (T)View.FindName(name);}
         TextBlock Label(string name) {return Find<TextBlock>(name);}
         Button Btn(string name) {return Find<Button>(name);}
@@ -78,7 +80,7 @@ namespace AllInOneNote {
                 var dlg=new Microsoft.Win32.OpenFileDialog {Multiselect=true,Title="파일 첨부"};
                 if(dlg.ShowDialog(View)==true) AttachFiles(dlg.FileNames);
             });
-            CreateFormats();
+            StartDesign();CreateFormats();
             notes.SelectionChanged+=delegate {
                 if(listing || notes.SelectedItem==null)return;
                 string selected=(string)((ListBoxItem)notes.SelectedItem).Tag;
@@ -107,6 +109,7 @@ namespace AllInOneNote {
                 if(hotV) Snip.UnregisterHotKey(handle,1);
                 if(hotS) Snip.UnregisterHotKey(handle,2);
                 if(notify!=null)notify.Dispose();
+                if(notifyIcon!=null)notifyIcon.Dispose();
             };
             if(hotkeys) View.SourceInitialized+=delegate {
                 handle=new WindowInteropHelper(View).Handle;
@@ -127,7 +130,7 @@ namespace AllInOneNote {
             return first;
         }
         void Error(Exception ex) {
-            Label("State").Text=dirty?"저장되지 않음 · Ctrl+S로 다시 시도":"작업을 완료하지 못했습니다.";
+            Label("StatusText").Text="";Label("State").Text=dirty?"저장되지 않음 · Ctrl+S로 다시 시도":"작업을 완료하지 못했습니다.";
             MessageBox.Show(View,ex.Message,"All in One Note",MessageBoxButton.OK,MessageBoxImage.Warning);
         }
         void Run(Action task) {
@@ -139,7 +142,9 @@ namespace AllInOneNote {
             Label("Message").Text=message;Show("Toast",true);popupTimer.Stop();popupTimer.Start();
             if(!View.IsActive && View.IsVisible) {
                 if(notify==null) {
-                    notify=new System.Windows.Forms.NotifyIcon{Icon=System.Drawing.SystemIcons.Information,Text="All in One Note"};
+                    try {notifyIcon=System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);}
+                    catch(ArgumentException) {}
+                    notify=new System.Windows.Forms.NotifyIcon{Icon=notifyIcon??System.Drawing.SystemIcons.Information,Text="All in One Note"};
                     notify.Click+=delegate {View.Show();View.WindowState=WindowState.Normal;View.Activate();};
                     notify.BalloonTipClosed+=delegate {notify.Visible=false;};
                 }
@@ -147,13 +152,14 @@ namespace AllInOneNote {
             }
         }
         void Status() {
-            string time=stamp.ToLocalTime().ToString("yyyy. MM. dd.   HH:mm");
-            Label("State").Text=(dirty?"저장 중…":time+"   ·   저장됨")+"   ·   "+editor.Text.Length.ToString("N0")+"자";
+            string time=stamp.ToLocalTime().ToString("yyyy.MM.dd   HH:mm");
+            Label("State").Text=time+"   ·   "+editor.Text.Length.ToString("N0")+"자";
+            Label("StatusText").Text=dirty?"저장 중":"저장됨";
         }
         void AccessLabel() {
             int level=v.Access(project);
             Label("Access").Text=new[]{"꺼짐","읽기","읽기 + 추가"}[level];
-            Label("Access").Foreground=level>0?teal:muted;
+            Label("Access").Foreground=level>0?rail.Link:rail.Dim;
         }
         void RefreshList() {
             listing=true;
@@ -170,17 +176,21 @@ namespace AllInOneNote {
                         sub=Vault.Slice(body,Math.Max(0,hit-5),55).Replace("\n"," ");
                     }
                     var panel=new DockPanel();
-                    panel.Children.Add(new TextBlock{Text="\uE8A5",FontFamily=new FontFamily("Segoe MDL2 Assets"),Foreground=teal,FontSize=15,Margin=new Thickness(0,4,10,0),VerticalAlignment=VerticalAlignment.Top});
+                    var mark=new System.Windows.Shapes.Path{
+                        Data=Geometry.Parse(n.StartsWith(Record.Prefix)?"M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7 M3 12Q12 16 21 12 M12 13V16":"M6 3H14L19 8V19Q19 21 17 21H6Q4 21 4 19V5Q4 3 6 3Z M14 3V8H19 M8 12H15 M8 16H13"),
+                        Stroke=n==note?rail.Link:rail.Dim, StrokeThickness=1.85,StrokeLineJoin=PenLineJoin.Round,StrokeStartLineCap=PenLineCap.Round,StrokeEndLineCap=PenLineCap.Round };
+                    var glyph=new Canvas{Width=24,Height=24};glyph.Children.Add(mark);
+                    panel.Children.Add(new Viewbox{Child=glyph,Width=18,Height=18,Margin=new Thickness(0,look.Dense?1:2,10,0),VerticalAlignment=VerticalAlignment.Top});
                     var details=new StackPanel();
-                    details.Children.Add(new TextBlock{Text=n,FontWeight=FontWeights.SemiBold,TextTrimming=TextTrimming.CharacterEllipsis});
-                    details.Children.Add(new TextBlock{Text=sub,FontSize=12,Foreground=muted,Margin=new Thickness(0,3,0,0),TextTrimming=TextTrimming.CharacterEllipsis});
+                    details.Children.Add(new TextBlock{Text=n,FontWeight=n==note?FontWeights.SemiBold:FontWeights.Medium,FontSize=13.5,TextTrimming=TextTrimming.CharacterEllipsis});
+                    if(!look.Dense || q!="")details.Children.Add(new TextBlock{Text=sub,FontSize=12,Foreground=n==note?rail.Link:rail.Dim,Margin=new Thickness(0,4,0,0),TextTrimming=TextTrimming.CharacterEllipsis});
                     panel.Children.Add(details);
-                    var row=new ListBoxItem {Tag=n,Content=panel,ToolTip=n};
+                    var row=new ListBoxItem {Tag=n,Content=panel,ToolTip=n,Padding=look.Dense?new Thickness(10,7,10,7):new Thickness(10,10,10,10)};
                     notes.Items.Add(row);
                     if(n==note)notes.SelectedItem=row;
                 }
                 Show("NoMatch",notes.Items.Count==0);
-                Label("ListLabel").Text=(q==""?"노트":"검색 결과")+"   "+notes.Items.Count;
+                Label("ListLabel").Text=q==""?"최근 노트":"검색 결과";Label("Count").Text=notes.Items.Count.ToString();
             } finally {listing=false;}
         }
         void LoadBody(string value,bool tail=false) {
@@ -202,11 +212,12 @@ namespace AllInOneNote {
                 if(n!=null){lastNote=n;v.Remember(p,n);}
                 Label("ProjectTitle").Text=project;
                 Label("Title").Text=note??"공통 지침";
-                Label("Crumb").Text=note==null?"모든 프로젝트   /   INSTRUCTIONS.md":project+"   /   "+note+".md";
+                Label("Crumb").Text=note==null?"공통 지침":project;
+                Label("Title").ToolTip=note??"공통 지침";FitArt();
                 View.Title=(note??"공통 지침")+"  —  All in One Note";
-                Btn("Instructions").Background=note==null?Markdown.Color("#DDECE5"):Brushes.Transparent;
+                Btn("Instructions").Background=note==null?rail.Highlight:Brushes.Transparent;
                 Btn("More").IsEnabled=note!=null;
-                Find<DockPanel>("Bottom").IsEnabled=note!=null;
+                Show("Tray",note!=null);
                 AccessLabel();LoadBody(data);editor.CaretIndex=0;editor.ScrollToHome();
                 RefreshList();Mode(edit);
             } finally {loading=false;}
@@ -215,11 +226,15 @@ namespace AllInOneNote {
             if(!edit) Save();
             editing=edit;
             Show("Editor",edit);Show("Reader",!edit);Show("FormatRow",edit);
-            Btn("Edit").Background=edit?Brushes.White:Brushes.Transparent;
-            Btn("Preview").Background=edit?Brushes.Transparent:Brushes.White;
-            Btn("Edit").Foreground=edit?teal:muted;Btn("Preview").Foreground=edit?muted:teal;
+            StyleModes();
             if(edit) editor.Focus();
             else Render(false);
+        }
+        void StyleModes() {
+            var p=Palette.Current;
+            Btn("Edit").Background=editing?p.Panel:Brushes.Transparent;
+            Btn("Preview").Background=editing?Brushes.Transparent:p.Panel;
+            Btn("Edit").Foreground=editing?p.Link:p.Dim;Btn("Preview").Foreground=editing?p.Dim:p.Link;
         }
         static ScrollViewer Scroll(DependencyObject x) {
             if(x is ScrollViewer)return (ScrollViewer)x;
@@ -228,10 +243,11 @@ namespace AllInOneNote {
             }
             return null;
         }
-        void Render(bool tail) {
+        void Render(bool tail,bool preserve=false) {
+            var prev=Scroll(reader);double offset=prev==null?0:prev.VerticalOffset;
             reader.Document=Markdown.Render(v,note==null?null:project,baseline);
             reader.Dispatcher.BeginInvoke(DispatcherPriority.Loaded,new Action(delegate {
-                var sv=Scroll(reader);if(sv!=null){if(tail)sv.ScrollToBottom();else sv.ScrollToHome();}
+                var sv=Scroll(reader);if(sv!=null){if(tail)sv.ScrollToBottom();else if(preserve)sv.ScrollToVerticalOffset(offset);else sv.ScrollToHome();}
             }));
         }
         void Save() {

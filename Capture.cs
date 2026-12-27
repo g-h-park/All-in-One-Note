@@ -38,15 +38,18 @@ namespace AllInOneNote {
         }
         protected override void OnPaint(PaintEventArgs e) {
             var g=e.Graphics;g.DrawImageUnscaled(screen,0,0);
-            using(var shade=new SolidBrush(Color.FromArgb(95,0,20,18)))g.FillRectangle(shade,ClientRectangle);
+            using(var shade=new SolidBrush(Color.FromArgb(106,12,14,24)))g.FillRectangle(shade,ClientRectangle);
             if(!selection.IsEmpty) {
                 g.DrawImage(screen,selection,selection,GraphicsUnit.Pixel);
-                using(var pen=new Pen(Color.FromArgb(99,243,180),2))g.DrawRectangle(pen,selection);
+                var accent=Palette.Current.Accent.Color;
+                var edge=Palette.Current.ActionInk.Color;
+                using(var outline=new Pen(Color.FromArgb(edge.R,edge.G,edge.B),4))g.DrawRectangle(outline,selection);
+                using(var pen=new Pen(Color.FromArgb(accent.R,accent.G,accent.B),2))g.DrawRectangle(pen,selection);
             }
             if(!dragging) {
                 var cur=PointToClient(Cursor.Position);
                 var box=new Rectangle(Math.Max(0,Math.Min(cur.X+12,Width-285)),Math.Max(0,Math.Min(cur.Y+16,Height-48)),274,37);
-                using(var brush=new SolidBrush(Color.FromArgb(21,67,56)))g.FillRectangle(brush,box);
+                using(var brush=new SolidBrush(Color.FromArgb(25,28,36)))g.FillRectangle(brush,box);
                 using(var font=new Font("Malgun Gothic",10)) TextRenderer.DrawText(g,"드래그하여 캡처    ·    Esc 취소",font,box,Color.White,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter);
             }
         }

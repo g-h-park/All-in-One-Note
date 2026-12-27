@@ -17,18 +17,18 @@ namespace AllInOneNote {
         Window Dialog(string title,double width,StackPanel form) {
             var dialog=new Window{Owner=View,Width=width,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,
                 WindowStartupLocation=WindowStartupLocation.CenterOwner,Title=title+"  —  All in One Note",ShowInTaskbar=false,
-                FontFamily=View.FontFamily,FontSize=14,Foreground=View.Foreground,Content=form,Resources=View.Resources};
+                FontFamily=View.FontFamily,FontSize=14,Background=Palette.Current.Paper,Foreground=Palette.Current.Ink,Content=form,Resources=View.Resources};
             form.Margin=new Thickness(25,20,25,22);
             form.Children.Add(new TextBlock{Text=title,FontSize=21,FontWeight=FontWeights.Bold,Margin=new Thickness(0,0,0,15)});
             return dialog;
         }
         static Button ActionButton(string label,bool main=false) {
-            return new Button{Content=label,Background=main?teal:Markdown.Color("#F0F4F2"),Foreground=main?Brushes.White:teal,
+            return new Button{Content=label,Background=main?Palette.Current.Accent:Palette.Current.Soft,Foreground=main?Palette.Current.ActionInk:accent,
                 Padding=new Thickness(15,8,15,8),Margin=new Thickness(0,0,7,0)};
         }
         string Prompt(string title,string value) {
             var form=new StackPanel();var dialog=Dialog(title,405,form);
-            var input=new TextBox{Text=value,MaxLength=80,Padding=new Thickness(8,7,8,7),BorderBrush=teal,BorderThickness=new Thickness(1)};
+            var input=new TextBox{Text=value,MaxLength=80,Padding=new Thickness(8,7,8,7),BorderBrush=accent,BorderThickness=new Thickness(1)};
             form.Children.Add(input);
             var bar=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(0,18,-7,0)};
             var cancel=ActionButton("취소");cancel.IsCancel=true;bar.Children.Add(cancel);
@@ -81,7 +81,7 @@ namespace AllInOneNote {
             Save();
             var panel=new StackPanel();
             var dialog=Dialog("AI 연결",510,panel);
-            panel.Children.Add(new TextBlock{Text=project,FontWeight=FontWeights.Bold,Foreground=teal,TextWrapping=TextWrapping.Wrap});
+            panel.Children.Add(new TextBlock{Text=project,FontWeight=FontWeights.Bold,Foreground=accent,TextWrapping=TextWrapping.Wrap});
             var options=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,14,0,6)};
             var choices=new List<RadioButton>();
             int level=v.Access(project);
@@ -94,7 +94,7 @@ namespace AllInOneNote {
                 TextWrapping=TextWrapping.Wrap,Foreground=muted,LineHeight=22,Margin=new Thickness(0,6,0,18)});
             panel.Children.Add(new TextBlock{Text="클라이언트 설정 복사",FontWeight=FontWeights.Bold,Margin=new Thickness(0,0,0,8)});
             var actions=new WrapPanel();
-            var status=new TextBlock {Text="기존 설정에 병합하고 클라이언트를 다시 시작하세요.",TextWrapping=TextWrapping.Wrap,Foreground=teal,FontSize=13,Margin=new Thickness(0,9,0,12)};
+            var status=new TextBlock {Text="기존 설정에 병합하고 클라이언트를 다시 시작하세요.",TextWrapping=TextWrapping.Wrap,Foreground=accent,FontSize=13,Margin=new Thickness(0,9,0,12)};
             foreach(string name in new[]{"Claude / Gemini CLI · JSON","Codex · TOML"}) {
                 bool toml=name.StartsWith("Codex");
                 var b=ActionButton(name);
@@ -135,7 +135,7 @@ namespace AllInOneNote {
             Format("링크","[","](https://)","출처");
         }
         void Format(string title,string left,string right,string fallback) {
-            var b=new Button{Content=title,FontSize=13,Padding=new Thickness(9,4,9,4)};
+            var b=new Button{Content=title,FontSize=13,Padding=new Thickness(8,4,8,4)};
             b.Click+=delegate {
                 string text=editor.SelectionLength>0?editor.SelectedText:fallback;
                 int at=editor.SelectionStart;editor.SelectedText=left+text+right;
@@ -144,11 +144,19 @@ namespace AllInOneNote {
             Find<WrapPanel>("Format").Children.Add(b);
         }
         void Keys(object sender,KeyEventArgs e) {
+            if(e.Key==Key.Escape && configuring){EndLook(false);e.Handled=true;return;}
+            if(e.Key==Key.F && Keyboard.Modifiers==(ModifierKeys.Control|ModifierKeys.Shift)){Run(ToggleFocus);e.Handled=true;return;}
+            if(e.Key==Key.OemComma && Keyboard.Modifiers==ModifierKeys.Control){Run(BeginLook);e.Handled=true;return;}
+            if(configuring && Find<TextBox>("Hex").IsKeyboardFocusWithin)return;
             if(e.Key==Key.Escape && search.IsKeyboardFocusWithin){search.Clear();return;}
             if(Keyboard.Modifiers!=ModifierKeys.Control)return;
             if(e.Key==Key.N) Run(NewNote);
             else if(e.Key==Key.S)Run(Save);
-            else if(e.Key==Key.K){search.Focus();search.SelectAll();}
+            else if(e.Key==Key.K){
+                if(configuring)return;
+                if(folded)ToggleFocus();
+                search.Focus();search.SelectAll();
+            }
             else if(e.Key==Key.E)Run(()=>Mode(!editing));
             else if(e.Key==Key.V && !search.IsKeyboardFocusWithin && !source.IsKeyboardFocusWithin && note!=null) {
                 if(editing && !Clipboard.ContainsFileDropList() && !Clipboard.ContainsImage())return;
