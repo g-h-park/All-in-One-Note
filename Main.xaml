@@ -9,7 +9,7 @@
   <SolidColorBrush x:Key="Ink" Color="#16181C"/>
   <SolidColorBrush x:Key="Body" Color="#31343D"/>
   <SolidColorBrush x:Key="Dim" Color="#626774"/>
-  <SolidColorBrush x:Key="Accent" Color="#2556FF"/>
+  <SolidColorBrush x:Key="Accent" Color="#95E33F"/>
   <SolidColorBrush x:Key="ActionInk" Color="#FFFFFF"/>
   <SolidColorBrush x:Key="Highlight" Color="#E7EDFF"/>
   <SolidColorBrush x:Key="Link" Color="#244CE2"/>
@@ -149,19 +149,19 @@
         <TextBlock FontSize="11.5" Text="Ctrl K" Foreground="{DynamicResource Dim}"/>
        </Border>
        <Grid>
-        <TextBlock Name="SearchHint" IsHitTestVisible="False" Margin="2,0" Text="노트 검색" FontSize="13.5" Foreground="{DynamicResource Dim}"/>
-        <TextBox Name="Search" FontSize="13.5" ToolTip="현재 프로젝트의 제목과 본문 검색"/>
+        <TextBlock Name="SearchHint" IsHitTestVisible="False" Margin="2,0" Text="{DynamicResource Ui0}" FontSize="13.5" Foreground="{DynamicResource Dim}"/>
+        <TextBox Name="Search" FontSize="13.5" ToolTip="{DynamicResource Ui1}"/>
        </Grid>
       </DockPanel>
      </Border>
      <Button Name="NewNote" Style="{StaticResource Primary}" HorizontalContentAlignment="Stretch" Padding="12,0" Height="40" Margin="0,9,0,0">
-      <DockPanel><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,9,0"><Canvas Width="24" Height="24"><Path Data="M12 4V20 M4 12H20" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock DockPanel.Dock="Right" Text="Ctrl N" FontSize="12" FontWeight="Normal"/><TextBlock Text="새 노트"/></DockPanel>
+      <DockPanel><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,9,0"><Canvas Width="24" Height="24"><Path Data="M12 4V20 M4 12H20" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock DockPanel.Dock="Right" Text="Ctrl N" FontSize="12" FontWeight="Normal"/><TextBlock Text="{DynamicResource Ui2}"/></DockPanel>
      </Button>
      <DockPanel Margin="10,20,1,3">
-      <Button Name="NewProject" Style="{StaticResource Icon}" DockPanel.Dock="Right" ToolTip="프로젝트 만들기"><Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M12 4V20 M4 12H20" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
-      <TextBlock Text="프로젝트" Style="{StaticResource Sub}"/>
+      <Button Name="NewProject" Style="{StaticResource Icon}" DockPanel.Dock="Right" ToolTip="{DynamicResource Ui3}"><Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M12 4V20 M4 12H20" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
+      <TextBlock Text="{DynamicResource Ui4}" Style="{StaticResource Sub}"/>
      </DockPanel>
-     <Button Name="Project" Style="{StaticResource RailButton}" ToolTip="프로젝트 전환">
+     <Button Name="Project" Style="{StaticResource RailButton}" ToolTip="{DynamicResource Ui5}">
       <DockPanel><Viewbox Width="19" Height="19" VerticalAlignment="Center" Margin="0,0,10,0"><Canvas Width="24" Height="24"><Path Data="M2.5 7Q2.5 5 4.5 5H10L12.5 7.5H19.5Q21.5 7.5 21.5 9.5V17.5Q21.5 19.5 19.5 19.5H4.5Q2.5 19.5 2.5 17.5Z M3 10.5H21" Stroke="{DynamicResource Link}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><Border DockPanel.Dock="Right"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M7 10L12 15L17 10" Stroke="{DynamicResource Dim}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Border>
        <TextBlock Name="ProjectTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
       </DockPanel>
@@ -173,101 +173,106 @@
     </StackPanel>
     <Grid Grid.Row="2">
      <ListBox Name="Notes" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
-     <TextBlock Name="NoMatch" FontSize="13" Visibility="Collapsed" Text="검색 결과가 없습니다" Foreground="{DynamicResource Dim}" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24"/>
+     <TextBlock Name="NoMatch" FontSize="13" Visibility="Collapsed" Text="{DynamicResource Ui6}" Foreground="{DynamicResource Dim}" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24"/>
     </Grid>
     <StackPanel Grid.Row="3">
      <Border Height="1" Background="{DynamicResource Line}" Margin="7,9,7,10"/>
-     <Button Name="Portfolio" Style="{StaticResource RailButton}"><StackPanel Orientation="Horizontal"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7 M3 12Q12 16 21 12 M12 13V16" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="포트폴리오 · CV"/></StackPanel></Button>
-     <Button Name="Instructions" Style="{StaticResource RailButton}"><StackPanel Orientation="Horizontal"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M6 3H18Q20 3 20 5V19Q20 21 18 21H6Q4 21 4 19V5Q4 3 6 3Z M8 3V21 M12 8H16 M12 12H15" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="공통 지침"/></StackPanel></Button>
+     <Button Name="Portfolio" Style="{StaticResource RailButton}"><StackPanel Orientation="Horizontal"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7 M3 12Q12 16 21 12 M12 13V16" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui7}"/></StackPanel></Button>
+     <Button Name="Instructions" Style="{StaticResource RailButton}"><StackPanel Orientation="Horizontal"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M6 3H18Q20 3 20 5V19Q20 21 18 21H6Q4 21 4 19V5Q4 3 6 3Z M8 3V21 M12 8H16 M12 12H15" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui8}"/></StackPanel></Button>
      <Button Name="Connect" Style="{StaticResource RailButton}">
-      <DockPanel><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M10 13Q8 11 10 8L14 4A4.3 4.3 0 0 1 20 10L17 13 M14 11Q16 13 14 16L10 20A4.3 4.3 0 0 1 4 14L7 11" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="AI 연결"/><TextBlock Name="Access" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
+      <DockPanel><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M10 13Q8 11 10 8L14 4A4.3 4.3 0 0 1 20 10L17 13 M14 11Q16 13 14 16L10 20A4.3 4.3 0 0 1 4 14L7 11" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui9}"/><TextBlock Name="Access" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
      </Button>
-     <Button Name="Appearance" Style="{StaticResource RailButton}" ToolTip="색상, 글꼴, 레이아웃   Ctrl+,">
-      <DockPanel><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M13 21A9.2 9.2 0 1 1 21 12Q21 15 18 15H15Q13 15 14 17Q16 21 13 21Z M7 12h.5 M10 8h.5 M15 8h.5 M17 11h.5" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="디자인 설정"/><Ellipse Width="13" Height="13" Fill="{DynamicResource Accent}" HorizontalAlignment="Right"/></DockPanel>
+     <Button Name="Appearance" Style="{StaticResource RailButton}" ToolTip="{DynamicResource Ui10}">
+      <DockPanel><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M13 21A9.2 9.2 0 1 1 21 12Q21 15 18 15H15Q13 15 14 17Q16 21 13 21Z M7 12h.5 M10 8h.5 M15 8h.5 M17 11h.5" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui11}"/><Ellipse Width="13" Height="13" Fill="{DynamicResource Accent}" HorizontalAlignment="Right"/></DockPanel>
      </Button>
     </StackPanel>
    </Grid>
   </Border>
   <Border Name="Design" Background="{DynamicResource Rail}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0" Visibility="Collapsed">
    <Grid Margin="20,0,18,16">
-    <Grid.RowDefinitions><RowDefinition Height="71"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <DockPanel>
-     <Button Name="CancelLook" Style="{StaticResource Icon}" ToolTip="변경 취소 · Esc" DockPanel.Dock="Left"><Viewbox Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M20 12H4 M11 5L4 12L11 19" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
-     <Button Name="ResetLook" DockPanel.Dock="Right" Foreground="{DynamicResource Dim}" VerticalAlignment="Center" ToolTip="기본 디자인으로 복원">
-      <StackPanel Orientation="Horizontal"><Viewbox Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M4 11A8 8 0 1 1 6 18 M4 5V11H10" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="초기화" FontSize="12.5"/></StackPanel>
+     <Button Name="CancelLook" Style="{StaticResource Icon}" ToolTip="{DynamicResource Ui12}" DockPanel.Dock="Left"><Viewbox Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M20 12H4 M11 5L4 12L11 19" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
+     <Button Name="ResetLook" DockPanel.Dock="Right" Foreground="{DynamicResource Dim}" VerticalAlignment="Center" ToolTip="{DynamicResource Ui13}">
+      <StackPanel Orientation="Horizontal"><Viewbox Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M4 11A8 8 0 1 1 6 18 M4 5V11H10" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui14}" FontSize="12.5"/></StackPanel>
      </Button>
-     <TextBlock Text="디자인" FontWeight="Bold" FontSize="21" Margin="6,0,0,0"/>
+     <TextBlock Text="{DynamicResource Ui15}" FontWeight="Bold" FontSize="21" Margin="6,0,0,0"/>
     </DockPanel>
-    <Border Grid.Row="1" Background="{DynamicResource Hover}" Padding="3" CornerRadius="10" Margin="0,0,5,9">
-     <UniformGrid Columns="2"><Button Name="PaletteTab" Content="색상"/><Button Name="TypeTab" Content="글꼴과 배치"/></UniformGrid>
+    <StackPanel Grid.Row="1">
+     <Button Name="Language" HorizontalContentAlignment="Stretch" Padding="10,5" Margin="0,0,5,9" Background="{DynamicResource Panel}" ToolTip="Language · 한국어 · English · 日本語 · 简体中文">
+      <DockPanel><TextBlock Name="LanguageName" DockPanel.Dock="Right" Foreground="{DynamicResource Link}"/><TextBlock Text="{DynamicResource Ui174}"/></DockPanel>
+     </Button>
+    <Border Background="{DynamicResource Hover}" Padding="3" CornerRadius="10" Margin="0,0,5,9">
+     <UniformGrid Columns="2"><Button Name="PaletteTab" Content="{DynamicResource Ui16}"/><Button Name="TypeTab" Content="{DynamicResource Ui17}"/></UniformGrid>
     </Border>
+    </StackPanel>
     <ScrollViewer Name="Preferences" Grid.Row="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Margin="0,0,-6,0">
      <Grid Margin="3,0,9,0">
       <StackPanel Name="ColorFields">
-       <TextBlock Text="화면 모드" FontWeight="SemiBold" Margin="0,12,0,11"/>
+       <TextBlock Text="{DynamicResource Ui18}" FontWeight="SemiBold" Margin="0,12,0,11"/>
        <UniformGrid Columns="3" Name="Modes"/>
-       <TextBlock Text="포인트 컬러" FontWeight="SemiBold" Margin="0,24,0,10"/>
+       <TextBlock Text="{DynamicResource Ui19}" FontWeight="SemiBold" Margin="0,15,0,8"/>
        <UniformGrid Name="Swatches" Columns="8" Height="34"/>
-       <Border Margin="0,13,0,0" Height="41" BorderThickness="1" CornerRadius="8" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Panel}">
+       <Border Margin="0,10,0,0" Height="41" BorderThickness="1" CornerRadius="8" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Panel}">
         <DockPanel Margin="10,0,5,0">
          <Border Background="{DynamicResource Accent}" Width="22" Height="22" CornerRadius="5" Margin="0,0,10,0"/>
-         <Button DockPanel.Dock="Right" Name="CustomColor" Content="색상 선택" FontSize="12.5" Foreground="{DynamicResource Link}"/>
-         <TextBox Name="Hex" MaxLength="7" FontFamily="Consolas" FontSize="15" ToolTip="#RRGGBB 형식으로 입력"/>
+         <Button DockPanel.Dock="Right" Name="CustomColor" Content="{DynamicResource Ui20}" FontSize="12.5" Foreground="{DynamicResource Link}"/>
+         <TextBox Name="Hex" MaxLength="7" FontFamily="Consolas" FontSize="15" ToolTip="{DynamicResource Ui21}"/>
         </DockPanel>
        </Border>
-       <TextBlock Name="HexError" Text="6자리 HEX 색상 코드를 입력하세요." Foreground="{DynamicResource Link}" FontSize="12" Visibility="Collapsed"/>
-       <DockPanel Margin="0,13,0,0"><TextBlock Text="색상" Foreground="{DynamicResource Body}" FontSize="13"/><TextBlock Name="HueVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
+       <TextBlock Name="HexError" Text="{DynamicResource Ui22}" Foreground="{DynamicResource Link}" FontSize="12" Visibility="Collapsed"/>
+       <DockPanel Margin="0,10,0,0"><TextBlock Text="{DynamicResource Ui175}" Foreground="{DynamicResource Body}" FontSize="13"/><TextBlock Name="HueVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
        <Slider Name="Hue" Maximum="360" TickFrequency="1" IsSnapToTickEnabled="True" Foreground="Transparent" Margin="0,1,0,0"/>
-<DockPanel Margin="0,13,0,0"><TextBlock Text="채도" Foreground="{DynamicResource Body}" FontSize="13"/><TextBlock Name="SaturationVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
+<DockPanel Margin="0,10,0,0"><TextBlock Text="{DynamicResource Ui23}" Foreground="{DynamicResource Body}" FontSize="13"/><TextBlock Name="SaturationVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
        <Slider Name="Saturation" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Foreground="Transparent" Margin="0,1,0,0"/>
-<DockPanel Margin="0,13,0,0"><TextBlock Text="밝기" Foreground="{DynamicResource Body}" FontSize="13"/><TextBlock Name="BrightnessVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
+<DockPanel Margin="0,10,0,0"><TextBlock Text="{DynamicResource Ui24}" Foreground="{DynamicResource Body}" FontSize="13"/><TextBlock Name="BrightnessVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
        <Slider Name="Brightness" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Foreground="Transparent" Margin="0,1,0,0"/>
        <Border Height="1" Margin="0,15,0,8" Background="{DynamicResource Line}"/>
        <DockPanel Height="39">
-        <Button Name="PageColor" DockPanel.Dock="Right" ToolTip="색상 직접 선택" Padding="6,2"><StackPanel Orientation="Horizontal">
+        <Button Name="PageColor" DockPanel.Dock="Right" ToolTip="{DynamicResource Ui25}" Padding="6,2"><StackPanel Orientation="Horizontal">
          <TextBlock Name="PageCode" Foreground="{DynamicResource Dim}" FontSize="12.5" FontFamily="Consolas"/>
          <Border Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Thumb}" BorderThickness="1" Width="22" Height="22" CornerRadius="6" Margin="10,0,0,0"/>
         </StackPanel></Button>
-        <TextBlock Text="노트 배경" FontSize="13.5"/>
+        <TextBlock Text="{DynamicResource Ui26}" FontSize="13.5"/>
        </DockPanel>
 <DockPanel Height="39">
-        <Button Name="NavColor" DockPanel.Dock="Right" ToolTip="색상 직접 선택" Padding="6,2"><StackPanel Orientation="Horizontal">
+        <Button Name="NavColor" DockPanel.Dock="Right" ToolTip="{DynamicResource Ui25}" Padding="6,2"><StackPanel Orientation="Horizontal">
          <TextBlock Name="NavCode" Foreground="{DynamicResource Dim}" FontSize="12.5" FontFamily="Consolas"/>
          <Border Background="{DynamicResource Rail}" BorderBrush="{DynamicResource Thumb}" BorderThickness="1" Width="22" Height="22" CornerRadius="6" Margin="10,0,0,0"/>
         </StackPanel></Button>
-        <TextBlock Text="사이드바" FontSize="13.5"/>
+        <TextBlock Text="{DynamicResource Ui27}" FontSize="13.5"/>
        </DockPanel>
 <DockPanel Height="39">
-        <Button Name="TextColor" DockPanel.Dock="Right" ToolTip="색상 직접 선택" Padding="6,2"><StackPanel Orientation="Horizontal">
+        <Button Name="TextColor" DockPanel.Dock="Right" ToolTip="{DynamicResource Ui25}" Padding="6,2"><StackPanel Orientation="Horizontal">
          <TextBlock Name="TextCode" Foreground="{DynamicResource Dim}" FontSize="12.5" FontFamily="Consolas"/>
          <Border Background="{DynamicResource Ink}" BorderBrush="{DynamicResource Thumb}" BorderThickness="1" Width="22" Height="22" CornerRadius="6" Margin="10,0,0,0"/>
         </StackPanel></Button>
-        <TextBlock Text="본문 글자" FontSize="13.5"/>
+        <TextBlock Text="{DynamicResource Ui28}" FontSize="13.5"/>
        </DockPanel>
-       <TextBlock Text="읽기 어려운 글자색은 자동으로 조정합니다." TextWrapping="Wrap" Style="{StaticResource Sub}" Margin="0,6,0,12"/>
+       <TextBlock Text="{DynamicResource Ui29}" TextWrapping="Wrap" Style="{StaticResource Sub}" Margin="0,6,0,12"/>
       </StackPanel>
       <StackPanel Name="TypeFields" Visibility="Collapsed">
-       <TextBlock Text="노트 글꼴" FontWeight="SemiBold" Margin="0,16,0,11"/>
+       <TextBlock Text="{DynamicResource Ui30}" FontWeight="SemiBold" Margin="0,16,0,11"/>
        <Button Name="Typeface" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="1" HorizontalContentAlignment="Stretch" Height="42">
         <DockPanel><Border DockPanel.Dock="Right"><Viewbox Width="17" Height="17" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M7 10L12 15L17 10" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Border><TextBlock Name="TypefaceName" TextTrimming="CharacterEllipsis"/></DockPanel>
        </Button>
-       <DockPanel Margin="0,21,0,4"><TextBlock Text="글자 크기" FontWeight="Medium"/><TextBlock Name="SizeVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
+       <DockPanel Margin="0,21,0,4"><TextBlock Text="{DynamicResource Ui31}" FontWeight="Medium"/><TextBlock Name="SizeVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
        <Slider Name="Size" Minimum="13" Maximum="23" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="1"/>
-<DockPanel Margin="0,21,0,4"><TextBlock Text="줄 간격" FontWeight="Medium"/><TextBlock Name="LeadingVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
+<DockPanel Margin="0,21,0,4"><TextBlock Text="{DynamicResource Ui32}" FontWeight="Medium"/><TextBlock Name="LeadingVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
        <Slider Name="Leading" Minimum="1.3" Maximum="2.2" TickFrequency="0.05" IsSnapToTickEnabled="True" SmallChange="0.05"/>
-<DockPanel Margin="0,21,0,4"><TextBlock Text="최대 본문 너비" FontWeight="Medium"/><TextBlock Name="MeasureVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
+<DockPanel Margin="0,21,0,4"><TextBlock Text="{DynamicResource Ui33}" FontWeight="Medium"/><TextBlock Name="MeasureVal" Style="{StaticResource Sub}" HorizontalAlignment="Right"/></DockPanel>
        <Slider Name="Measure" Minimum="520" Maximum="1060" TickFrequency="20" IsSnapToTickEnabled="True" SmallChange="20"/>
-       <TextBlock Text="제목 장식" FontWeight="SemiBold" Margin="0,23,0,10"/>
-       <UniformGrid Columns="3"><Button Name="Wave" Content="파동"/><Button Name="Orbit" Content="궤도"/><Button Name="Plain" Content="없음"/></UniformGrid>
-       <TextBlock Text="노트 목록" FontWeight="SemiBold" Margin="0,23,0,10"/>
-       <UniformGrid Columns="2"><Button Name="Roomy" Content="여유롭게"/><Button Name="Dense" Content="간결하게"/></UniformGrid>
-       <TextBlock Text="Ctrl + Shift + F로 사이드바를 접고 노트에 집중할 수 있습니다." Margin="0,17,0,14" Style="{StaticResource Sub}" TextWrapping="Wrap" LineHeight="20"/>
+       <TextBlock Text="{DynamicResource Ui34}" FontWeight="SemiBold" Margin="0,23,0,10"/>
+       <UniformGrid Columns="3"><Button Name="Wave" Content="{DynamicResource Ui35}"/><Button Name="Orbit" Content="{DynamicResource Ui36}"/><Button Name="Plain" Content="{DynamicResource Ui37}"/></UniformGrid>
+       <TextBlock Text="{DynamicResource Ui38}" FontWeight="SemiBold" Margin="0,23,0,10"/>
+       <UniformGrid Columns="2"><Button Name="Roomy" Content="{DynamicResource Ui39}"/><Button Name="Dense" Content="{DynamicResource Ui40}"/></UniformGrid>
+       <TextBlock Text="{DynamicResource Ui41}" Margin="0,17,0,14" Style="{StaticResource Sub}" TextWrapping="Wrap" LineHeight="20"/>
       </StackPanel>
      </Grid>
     </ScrollViewer>
     <DockPanel Grid.Row="3" Margin="0,12,5,0">
-     <Button Name="Revert" Content="취소" Padding="17,6" Margin="0,0,9,0"/>
-     <Button Name="ApplyLook" Style="{StaticResource Primary}" Height="40" Content="디자인 저장"/>
+     <Button Name="Revert" Content="{DynamicResource Ui42}" Padding="17,6" Margin="0,0,9,0"/>
+     <Button Name="ApplyLook" Style="{StaticResource Primary}" Height="40" Content="{DynamicResource Ui43}"/>
     </DockPanel>
    </Grid>
   </Border>
@@ -275,23 +280,23 @@
    <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <DockPanel Margin="15,0,5,0">
     <StackPanel Name="WindowActions" Orientation="Horizontal" DockPanel.Dock="Right" Margin="5,0,0,0">
-     <Button Name="Minimize" Style="{StaticResource Icon}" Width="37" ToolTip="최소화"><Path Stroke="{DynamicResource Body}" Data="M0 6H11" StrokeThickness="1.1"/></Button>
-     <Button Name="Maximize" Style="{StaticResource Icon}" Width="37" ToolTip="최대화 / 복원"><Path Name="MaxGlyph" Stroke="{DynamicResource Body}" Data="M0 0H10V10H0Z"/></Button>
-     <Button Name="Close" Style="{StaticResource Icon}" Width="37" ToolTip="닫기"><Viewbox Width="19" Height="19" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M6 6L18 18 M6 18L18 6" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
+     <Button Name="Minimize" Style="{StaticResource Icon}" Width="37" ToolTip="{DynamicResource Ui44}"><Path Stroke="{DynamicResource Body}" Data="M0 6H11" StrokeThickness="1.1"/></Button>
+     <Button Name="Maximize" Style="{StaticResource Icon}" Width="37" ToolTip="{DynamicResource Ui45}"><Path Name="MaxGlyph" Stroke="{DynamicResource Body}" Data="M0 0H10V10H0Z"/></Button>
+     <Button Name="Close" Style="{StaticResource Icon}" Width="37" ToolTip="{DynamicResource Ui46}"><Viewbox Width="19" Height="19" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M6 6L18 18 M6 18L18 6" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
     </StackPanel>
     <StackPanel Name="TopActions" DockPanel.Dock="Right" Orientation="Horizontal">
      <Border Name="Switch" Background="{DynamicResource Soft}" CornerRadius="9" Padding="3" VerticalAlignment="Center">
       <StackPanel Orientation="Horizontal">
-       <Button Name="Preview" MinHeight="29" FontSize="13" Padding="11,3" ToolTip="읽기 · Ctrl+E"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M2 12Q12 -3 22 12Q12 27 2 12Z M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="읽기"/></StackPanel></Button>
-       <Button Name="Edit" MinHeight="29" FontSize="13" Padding="11,3" ToolTip="편집 · Ctrl+E"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M4 20L5 15L16 4Q17 3 18 4L20 6Q21 7 20 8L9 19Z M14 6L18 10" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="편집"/></StackPanel></Button>
+       <Button Name="Preview" MinHeight="29" FontSize="13" Padding="11,3" ToolTip="{DynamicResource Ui47}"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M2 12Q12 -3 22 12Q12 27 2 12Z M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui48}"/></StackPanel></Button>
+       <Button Name="Edit" MinHeight="29" FontSize="13" Padding="11,3" ToolTip="{DynamicResource Ui49}"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M4 20L5 15L16 4Q17 3 18 4L20 6Q21 7 20 8L9 19Z M14 6L18 10" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui50}"/></StackPanel></Button>
       </StackPanel>
      </Border>
-     <Button Name="CopyAI" VerticalAlignment="Center" Margin="6,0,1,0" ToolTip="공통 지침과 선택한 글 또는 노트 전체 복사"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M10 8H19Q21 8 21 10V19Q21 21 19 21H10Q8 21 8 19V10Q8 8 10 8Z M16 5Q16 3 14 3H5Q3 3 3 5V14Q3 16 5 16" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="AI용 복사" FontSize="13"/></StackPanel></Button>
-     <Button Name="More" Style="{StaticResource Icon}" ToolTip="노트 메뉴"><Viewbox Width="19" Height="19" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M4 12h.01M12 12h.01M20 12h.01" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="3.1" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
+     <Button Name="CopyAI" VerticalAlignment="Center" Margin="6,0,1,0" ToolTip="{DynamicResource Ui51}"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M10 8H19Q21 8 21 10V19Q21 21 19 21H10Q8 21 8 19V10Q8 8 10 8Z M16 5Q16 3 14 3H5Q3 3 3 5V14Q3 16 5 16" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui52}" FontSize="13"/></StackPanel></Button>
+     <Button Name="More" Style="{StaticResource Icon}" ToolTip="{DynamicResource Ui53}"><Viewbox Width="19" Height="19" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M4 12h.01M12 12h.01M20 12h.01" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="3.1" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
      <Border Background="{DynamicResource Line}" Width="1" Height="16" Margin="6,0,0,0"/>
     </StackPanel>
-    <Button Name="Focus" Style="{StaticResource Icon}" ToolTip="사이드바 전환 · Ctrl+Shift+F"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M5 4H19Q21 4 21 6V18Q21 20 19 20H5Q3 20 3 18V6Q3 4 5 4Z M9 4V20" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
-    <Button Name="Folder" Style="{StaticResource Icon}" ToolTip="폴더 열기"><Viewbox Width="17" Height="17" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M2.5 7Q2.5 5 4.5 5H10L12.5 7.5H19.5Q21.5 7.5 21.5 9.5V17.5Q21.5 19.5 19.5 19.5H4.5Q2.5 19.5 2.5 17.5Z M3 10.5H21" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
+    <Button Name="Focus" Style="{StaticResource Icon}" ToolTip="{DynamicResource Ui54}"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M5 4H19Q21 4 21 6V18Q21 20 19 20H5Q3 20 3 18V6Q3 4 5 4Z M9 4V20" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
+    <Button Name="Folder" Style="{StaticResource Icon}" ToolTip="{DynamicResource Ui55}"><Viewbox Width="17" Height="17" VerticalAlignment="Center" Margin="0,0,0,0"><Canvas Width="24" Height="24"><Path Data="M2.5 7Q2.5 5 4.5 5H10L12.5 7.5H19.5Q21.5 7.5 21.5 9.5V17.5Q21.5 19.5 19.5 19.5H4.5Q2.5 19.5 2.5 17.5Z M3 10.5H21" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Button>
     <TextBlock Name="Crumb" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Dim}" FontSize="13" VerticalAlignment="Center" Margin="2,0,8,0"/>
    </DockPanel>
    <Grid Grid.Row="1" Name="Head" MaxWidth="780" Margin="34,11,34,0">
@@ -303,7 +308,7 @@
       <StackPanel Orientation="Horizontal" Margin="0,11,0,0">
        <Viewbox Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12 M12 7V12L15 14" Stroke="{DynamicResource Dim}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Name="State" FontSize="12.5" Foreground="{DynamicResource Dim}"/>
        <Ellipse Width="3" Height="3" Fill="{DynamicResource Thumb}" Margin="10,0"/>
-       <Viewbox Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,4,0"><Canvas Width="24" Height="24"><Path Data="M4.5 12.5L9 17L19.5 6.5" Stroke="{DynamicResource Link}" StrokeThickness="2.2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Name="StatusText" Text="저장됨" FontSize="12.5" Foreground="{DynamicResource Dim}"/>
+       <Viewbox Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,4,0"><Canvas Width="24" Height="24"><Path Data="M4.5 12.5L9 17L19.5 6.5" Stroke="{DynamicResource Link}" StrokeThickness="2.2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Name="StatusText" Text="{DynamicResource Ui56}" FontSize="12.5" Foreground="{DynamicResource Dim}"/>
       </StackPanel>
      </StackPanel>
      <Image Name="Art" Grid.Column="1" Width="225" Height="112" Margin="0,0,0,2" Stretch="Uniform" IsHitTestVisible="False"/>
@@ -319,20 +324,20 @@
    </Grid>
    <Border Grid.Row="4" Name="Tray" Background="{DynamicResource Soft}" BorderBrush="{DynamicResource Line}" CornerRadius="15" BorderThickness="1" MaxWidth="780" Margin="34,14,34,23" Padding="8">
     <DockPanel Name="Bottom">
-     <Button Name="Clip" Style="{StaticResource Primary}" Padding="14,9" ToolTip="클립보드 내용 스크랩 · Ctrl+Alt+V">
-      <StackPanel Orientation="Horizontal"><Viewbox Width="17" Height="17" VerticalAlignment="Center" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M8 5H6Q4 5 4 7V19Q4 21 6 21H18Q20 21 20 19V7Q20 5 18 5H16 M9 3H15Q16 3 16 4V6Q16 7 15 7H9Q8 7 8 6V4Q8 3 9 3Z M12 11V17M9 14H15" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="스크랩"/></StackPanel>
+     <Button Name="Clip" Style="{StaticResource Primary}" Padding="14,9" ToolTip="{DynamicResource Ui57}">
+      <StackPanel Orientation="Horizontal"><Viewbox Width="17" Height="17" VerticalAlignment="Center" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M8 5H6Q4 5 4 7V19Q4 21 6 21H18Q20 21 20 19V7Q20 5 18 5H16 M9 3H15Q16 3 16 4V6Q16 7 15 7H9Q8 7 8 6V4Q8 3 9 3Z M12 11V17M9 14H15" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui58}"/></StackPanel>
      </Button>
-     <Button Name="Capture" Margin="5,0,0,0" Padding="11,7" ToolTip="화면 영역 캡처 · Ctrl+Alt+S">
-      <StackPanel Orientation="Horizontal"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M8 3H5Q3 3 3 5V8 M16 3H19Q21 3 21 5V8 M3 16V19Q3 21 5 21H8 M16 21H19Q21 21 21 19V16 M7 8H17V16H7Z" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="영역 캡처"/></StackPanel>
+     <Button Name="Capture" Margin="5,0,0,0" Padding="11,7" ToolTip="{DynamicResource Ui59}">
+      <StackPanel Orientation="Horizontal"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M8 3H5Q3 3 3 5V8 M16 3H19Q21 3 21 5V8 M3 16V19Q3 21 5 21H8 M16 21H19Q21 21 21 19V16 M7 8H17V16H7Z" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui60}"/></StackPanel>
      </Button>
-     <Button Name="Attach" ToolTip="파일 첨부">
-      <StackPanel Orientation="Horizontal"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M21 11L12 20A6 6 0 0 1 4 12L14 2.7A4 4 0 0 1 20 8.5L10 18A2 2 0 0 1 7 15L16 6" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="첨부"/></StackPanel>
+     <Button Name="Attach" ToolTip="{DynamicResource Ui61}">
+      <StackPanel Orientation="Horizontal"><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,7,0"><Canvas Width="24" Height="24"><Path Data="M21 11L12 20A6 6 0 0 1 4 12L14 2.7A4 4 0 0 1 20 8.5L10 18A2 2 0 0 1 7 15L16 6" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui62}"/></StackPanel>
      </Button>
      <Border Background="{DynamicResource Line}" Width="1" Height="20" Margin="7,0,14,0"/>
      <Viewbox Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0"><Canvas Width="24" Height="24"><Path Data="M10 13Q8 11 10 8L14 4A4.3 4.3 0 0 1 20 10L17 13 M14 11Q16 13 14 16L10 20A4.3 4.3 0 0 1 4 14L7 11" Stroke="{DynamicResource Dim}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox>
      <Grid Margin="0,0,6,0">
-      <TextBlock Name="SourceHint" Text="출처 또는 URL 입력" TextTrimming="CharacterEllipsis" FontSize="13" Margin="2,0" Foreground="{DynamicResource Dim}" IsHitTestVisible="False"/>
-      <TextBox Name="Source" MaxLength="400" FontSize="13.5" ToolTip="이 노트에 추가할 스크랩의 출처"/>
+      <TextBlock Name="SourceHint" Text="{DynamicResource Ui63}" TextTrimming="CharacterEllipsis" FontSize="13" Margin="2,0" Foreground="{DynamicResource Dim}" IsHitTestVisible="False"/>
+      <TextBox Name="Source" MaxLength="400" FontSize="13.5" ToolTip="{DynamicResource Ui64}"/>
      </Grid>
     </DockPanel>
    </Border>

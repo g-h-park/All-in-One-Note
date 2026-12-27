@@ -1,104 +1,106 @@
 # All in One Note
 
-논문과 AI 답변에서 문장과 그림을 모으고 프로젝트별 이력을 CV로 정리하는 Windows 메모장입니다. 여러 AI 앱이 동일한 Markdown, 첨부 이미지, 공통 지침을 참고할 수 있습니다.
+A Windows notebook for research with AI. Clip a paragraph, capture a diagram, and keep the source alongside it. Organize your work in local Markdown folders and turn selected project notes into a portfolio or CV.
 
-[Windows용 ZIP 다운로드](https://github.com/g-h-park/All-in-One-Note/raw/refs/heads/main/All-in-One-Note-Windows.zip) · Windows 10/11 · .NET Framework 4.8 · 한국어 UI · v0.3.0
+**[Download for Windows](https://github.com/g-h-park/All-in-One-Note/raw/refs/heads/main/All-in-One-Note-Windows.zip)** · [한국어 안내](README.ko.md) · v0.4.0 · Windows 10/11 · .NET Framework 4.8
 
-![All in One Note 읽기 화면](reader.png)
+![All in One Note with the default dark theme and lime accent](reader.png)
 
-## 색과 글꼴 바꾸기
+## Start in a minute
 
-왼쪽 아래 **디자인 설정**을 누르거나 **Ctrl + ,** 를 누릅니다. 읽던 노트에서 바로 확인한 뒤 **디자인 저장**을 누르세요. **Esc**는 변경을 취소하고 **초기화**는 기본 디자인을 미리 보여 줍니다.
+1. Download the Windows ZIP above, extract it, and run **AllInOneNote.exe**. If you used GitHub’s **Code → Download ZIP**, extract the **All-in-One-Note-Windows.zip** inside it as well. The executable is unsigned. You can also build from source.
+2. Click **+** next to **Projects**, name a project, and open a note. Keep the app running in the background.
+3. Copy text or an image from a paper or chat and press **Ctrl + Alt + V**. To capture a diagram, press **Ctrl + Alt + S** and drag across it. Press **Esc** to cancel.
+4. Enter a paper title, page number or link in **Source or URL**. Subsequent clips in this note include that source. Switching notes clears the field.
 
-- **색상**에서 라이트, 페이퍼, 다크 중 하나를 선택합니다. 기본 포인트 컬러는 코발트 블루(`#2456FF`)입니다. 8개 색상 중 하나를 고르거나 HEX 코드, 색상 선택 창, 색상·채도·밝기 슬라이더로 조절하세요.
-- 노트 배경과 사이드바, 본문 글자색을 각각 바꿀 수 있습니다. 글자와 배경이 비슷하면 표시되는 글자색을 자동으로 조정합니다. 화면 모드를 다시 고르면 해당 모드의 기본 배경과 글자색으로 돌아갑니다.
-- **글꼴과 배치**에서 PC에 설치된 글꼴, 글자 크기, 줄 간격, 최대 본문 너비와 목록 간격을 조절합니다. 제목 옆 그림은 파동, 궤도, 없음 중에서 고릅니다. 제목이 길거나 창이 좁으면 그림이 숨겨집니다.
-- **Ctrl + Shift + F**로 사이드바를 접거나 다시 펼칩니다. 디자인은 노트 저장소의 `.appearance.json`에 저장되며 Markdown 원문에는 들어가지 않습니다. CV 내보내기에는 인쇄용 흰 배경을 씁니다.
+No account or API key is required for local note-taking. A connected AI client handles summaries. The notebook does not monitor your conversations or continuously collect clipboard data.
 
-![다크 모드와 라임색으로 바꾼 디자인 설정 화면](design.png)
+## Choose your language and theme
 
-## 첫 기록 남기기
+Open **Appearance** with **Ctrl + ,**. The language menu at the top switches between English, 한국어, 日本語 and 简体中文. The first launch follows your Windows UI language, with English as the fallback. Switching languages leaves your Markdown, filenames and shared instructions intact.
 
-1. 압축을 풀고 **AllInOneNote.exe**를 실행합니다. 설치, 회원 가입, 별도 AI 키가 필요 없습니다. 개인 서명이 없는 초기 배포판입니다. 소스에서 직접 빌드할 수도 있습니다.
-2. 왼쪽 **프로젝트** 옆 **＋**를 눌러 연구 주제별 폴더를 만듭니다. 첫 노트인 **스크랩**이 열립니다. 자료를 따로 모으려면 **새 노트**를 선택합니다.
-3. 논문에서 원하는 문장만 복사한 뒤 **Ctrl + Alt + V**를 누릅니다. 그림은 **Ctrl + Alt + S**를 누르고 원하는 부분을 드래그합니다. 창을 최소화해도 앱이 실행 중이면 마지막으로 열어 둔 노트에 쌓입니다. 캡처를 취소하려면 **Esc**를 누릅니다.
-4. **읽기**에서 기록을 확인하고 **편집**에서 수식, 가정, 다음 실험 등을 추가합니다. 출처는 하단에 논문명, 페이지 또는 URL을 입력하면 이후 스크랩마다 함께 들어갑니다. 노트를 전환하면 이 칸이 비워집니다.
+The default theme is **Dark** with **Lime** (`#95E33F`). Pick Light or Paper, tune hue, saturation and brightness, or enter a HEX color. Choose page, sidebar and text colors individually. Adjust the font, size, spacing, text width, header artwork and list density. Select **Save changes** to keep your choices or **Esc** to cancel. Upgrading preserves your saved appearance. **Reset → Save changes** applies the new defaults and keeps your language.
 
-기존 v0.2 사용자는 이전 앱을 종료한 뒤 새 ZIP을 별도 폴더에 풀어 실행하세요. 기존 기본 노트 폴더를 그대로 읽습니다. 별도 저장 위치를 사용한 경우 같은 `--vault` 경로를 지정하세요.
+![Appearance settings with the language selector and live color controls](design.png)
 
-| 동작 | 단축키 또는 메뉴 |
-| --- | --- |
-| 복사한 문장·이미지를 노트 끝에 추가 | Ctrl + Alt + V |
-| 영역을 PNG로 저장하고 노트에 삽입 | Ctrl + Alt + S |
-| 편집 위치에 텍스트·그림 붙여 넣기 | Ctrl + V |
-| 새 노트 / 현재 프로젝트 검색 | Ctrl + N / Ctrl + K |
-| 읽기·편집 전환 / 즉시 저장 | Ctrl + E / Ctrl + S |
-| 디자인 설정 / 사이드바 전환 | Ctrl + , / Ctrl + Shift + F |
-| PDF, 문서, 데이터, 음성 등 원본 보관 | 첨부 또는 파일 끌어 놓기 |
-| 이름 변경, Markdown 복사, 휴지통 이동 | 오른쪽 위 ··· |
+## Connect your AI client
 
-텍스트는 입력을 멈춘 뒤 약 0.65초 후 저장됩니다. 외부에서 추가한 내용은 주기적으로 불러옵니다. 노트는 제목·인용·목록·체크리스트·코드·표·링크·그림을 지원합니다. LaTeX 수식과 Mermaid 도식은 편집용 틀과 **원문 보존**을 지원합니다. 조판과 도식 렌더링은 해당 문법을 지원하는 외부 뷰어에서 가능합니다. 파일 링크와 이미지를 누르면 탐색기에서 원본을 확인할 수 있습니다.
+Start with a test project. Open **AI connection**, select **Read** or **Read + append**, then click **Save access**. All projects start with access turned off. Copying a configuration alone does not enable sharing.
 
-## 프로젝트와 논문을 CV로 모으기
+### Codex
 
-1. 작성할 프로젝트에서 **포트폴리오 · CV → 이력 만들기**를 선택합니다. 논문, 연구, 개발, 수상 등 기록할 제목을 입력합니다.
-2. 기간, 역할, 본인 기여, 검증된 성과와 한계, 근거를 적습니다. 표·그림·그래프를 추가할 수 있습니다. 파일명 앞에 `이력 · `이 붙은 노트가 모음에 나타납니다. 이 접두사를 지우면 모음에서 빠집니다.
-3. **포트폴리오 · CV**에서 문서 제목을 입력하고 포함할 기록만 체크합니다. **Markdown 복사**는 추가 편집용 텍스트를, **CV 내보내기**는 브라우저에서 볼 수 있는 HTML 파일을 만듭니다. HTML에는 선택한 노트 본문과 표, 그래프, 연결된 PNG·JPEG·GIF(개당 8 MiB 이하)가 들어갑니다. 원본 문서와 기타 파일은 별도로 첨부하세요. 브라우저의 인쇄 메뉴에서 PDF로도 저장할 수 있습니다.
+Use **one** of these methods.
 
-이력은 이 PC에 직접 작성했거나 AI가 권한을 받고 추가한 자료에서 모입니다. 다른 앱 전체 기록이나 휴대폰 파일을 자동으로 수집하지 않습니다. 출처, 개인 정보, 본인이 담당한 범위와 검증 상태를 공유 전에 확인하세요.
+- In **Settings → MCP servers**, add a STDIO server named `all-in-one-note`. Set the command to the full path of the executable and add `--mcp` as an argument.
+- In All in One Note, click **Codex · TOML → Open Codex config**. Paste the copied block at the end of `%USERPROFILE%\.codex\config.toml` and save. If the section already exists, update it in place. If the file does not exist, use Codex settings. The app opens the default configuration in Notepad without writing to it.
 
-### 숫자로 그래프 만들기
+For example, if your executable is at `D:\AllInOneNote.exe`, the TOML is
 
-편집 도구의 **그래프**를 누르고 첫 줄에 지표와 단위를, 그 아래에 `이름 | 숫자`를 한 줄씩 입력합니다. 아래는 형식 설명을 위한 예시입니다. 읽기 화면과 HTML에서 가로 막대그래프로 보입니다. 단위가 다르면 그래프를 나누세요.
-
-```chart
-실행 시간 (ms)
-기준 모델 | 12.4
-개선 모델 | 9.6
+```toml
+[mcp_servers.all-in-one-note]
+command = "D:\\AllInOneNote.exe"
+args = ["--mcp"]
 ```
 
-## AI와 함께 쓰기
+Keep the executable at the configured path. If you use a custom vault, copy the generated configuration to include its location. Restart Codex and open a new conversation.
 
-**연결 없이 사용**하려면 공통 지침을 편집하고 노트의 필요한 구절을 선택해 **AI용 복사**를 누릅니다. 선택이 없으면 현재 노트 전체가 공통 지침과 함께 복사됩니다. 이미지·첨부 파일은 채팅에 별도로 첨부합니다. 일반 채팅에서 받은 요약은 복사 후 스크랩할 수 있습니다.
+> Use All in One Note to list the projects I shared. Read my instructions and summarize the open questions in my project. Do not save anything yet.
 
-**로컬 MCP**를 연결하려면 All in One Note에서 프로젝트를 열고 **AI 연결 → 읽기 또는 읽기 + 추가 → 권한 저장**을 선택합니다. 처음에는 모든 프로젝트가 꺼져 있습니다. 다음 중 해당하는 방식을 하나 선택합니다.
+If you enabled append access, try a second request.
 
-| 환경 | 연결 방법 |
+> Append only the confirmed results to the current project’s “Lab notes” note. Include the source and tell me which note you updated.
+
+If you see no projects, check **Save access** and the vault path. If no tool appears, check the executable path, duplicate TOML sections and the client's MCP settings. [Codex MCP documentation](https://developers.openai.com/codex/mcp/)
+
+### Other clients
+
+| Client | Setup |
 | --- | --- |
-| [Claude Desktop](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) | 설정의 데스크톱 확장 관리에서 고급 설정으로 들어가 `AI/All-in-One-Note-Claude.mcpb`를 설치하거나, 앱에서 복사한 JSON을 Claude 설정에 병합합니다. |
-| [Gemini CLI](https://google-gemini.github.io/gemini-cli/docs/tools/mcp-server.html) | **AI 연결 → JSON**을 복사해 사용자 홈의 `.gemini/settings.json` 안에 있는 `mcpServers`에 `all-in-one-note`를 추가합니다. |
-| [Codex](https://developers.openai.com/codex/mcp/) | **AI 연결 → TOML**을 복사해 사용자 홈의 `.codex/config.toml`에 새 항목으로 넣습니다. |
-| [ChatGPT Desktop](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) | Windows 로컬 실행과 개인 ZIP 추가를 지원하는 계정에서 `AI/All-in-One-Note-ChatGPT.zip`을 플러그인으로 추가하고 로컬 대화에서 호출합니다. 지원 여부는 버전과 관리 설정에 따릅니다. |
-| 일반 웹 채팅 및 [Gemini Apps](https://support.google.com/gemini/answer/17209137) | **AI용 복사**와 스크랩을 사용합니다. 이 버전은 원격 MCP 주소를 제공하지 않습니다. |
+| [Claude Desktop](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) | Install `AI/All-in-One-Note-Claude.mcpb` in a compatible desktop client, or merge the copied JSON into `claude_desktop_config.json`. |
+| [Gemini CLI](https://google-gemini.github.io/gemini-cli/docs/tools/mcp-server.html) | Merge the server entry from **Claude / Gemini CLI · JSON** into `mcpServers` in `~/.gemini/settings.json`. |
+| [ChatGPT Desktop](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) | The bundled `AI/All-in-One-Note-ChatGPT.zip` requires support for local Windows plugins and personal ZIP installation. Availability depends on the client and account. |
+| Web chats and other clients | **Copy for AI** sends your selection or the whole note plus shared instructions to the clipboard. Paste it into the chat. Attach files separately. |
 
-JSON 또는 TOML을 쓸 때 기존 설정 전체를 덮어쓰지 마세요. 소스 빌드로 사용할 때는 실행 파일을 최종 경로에 놓은 뒤 설정을 복사하세요. 클라이언트를 재시작하고 먼저 아래처럼 요청해 보세요.
+The server uses local STDIO. This package does not provide a remote MCP endpoint. Bundled extensions use the default vault. Client support and live account installation have not been tested for every product.
 
-> All in One Note에서 내가 공유한 프로젝트 목록을 보여줘. 공통 지침을 읽고 ‘모터 제어’ 프로젝트의 ‘논문 리뷰’ 노트에서 검증이 남은 가정만 정리해 줘. 아직 저장하지 마.
+## Notes and portfolios
 
-> 지금 설명한 내용 중 전압 제한식과 성립 조건만 같은 노트에 추가해 줘. 출처가 있으면 함께 적고, 저장된 프로젝트와 노트 이름을 알려줘.
+| Action | Shortcut |
+| --- | --- |
+| New note / search current project | Ctrl + N / Ctrl + K |
+| Toggle reading and editing / save | Ctrl + E / Ctrl + S |
+| Toggle sidebar | Ctrl + Shift + F |
+| Insert clipboard content while editing | Ctrl + V |
+| Clip to the open note / capture a region | Ctrl + Alt + V / Ctrl + Alt + S |
 
-> 지금까지 이 프로젝트에 기록한 노트에서 내 역할과 근거가 있는 결과만 골라 ‘제어기 검증’ 이력으로 저장해 줘. 팀 전체 성과와 내 기여를 구분하고, 같은 조건에서 측정한 값만 표와 막대그래프로 그려 줘. 모르는 값은 비워 둬.
+Use **Attach** or drag in files. Notes support headings, lists, quotes, code blocks, tables, links, images and bar charts. LaTeX and Mermaid are preserved as source for compatible external viewers. Edits save automatically after a short pause.
 
-요약은 연결한 LLM이 담당합니다. 클라이언트가 실제로 도구를 호출해야 기록됩니다. 앱은 대화창이나 클립보드를 상시 수집하지 않습니다. 호스트에서 쓰기 승인을 요청할 수 있습니다. 특정 프로그램에만 추가를 금지하려면 해당 설정의 `args`에 `--read-only`를 추가합니다.
+Choose **Portfolio · CV → New entry** to record dates, your role, contributions, evidence and limitations. Select entries across projects and choose **Export CV**. The HTML embeds selected text, tables, charts and linked PNG, JPEG or GIF images up to 8 MiB each. Review it before sharing. Open it in a browser and press **Ctrl + P** to print to PDF. Keep the `CV · ` or Korean `이력 · ` filename prefix to retain an entry in the list.
 
-## 저장 위치와 접근 범위
+To make a chart, use **Edit → Chart**. Use one unit per chart and one label and value per line.
 
-- 기본 폴더는 `%LOCALAPPDATA%\AllInOneNote\Notes`입니다. **폴더 열기**로 현재 프로젝트를 확인합니다. 공통 지침을 연 상태에서는 최상위 폴더가 열립니다.
-- `INSTRUCTIONS.md` 한 곳에서 모든 프로젝트의 지침을 편집합니다. `Projects/프로젝트명/노트명.md` 옆의 `assets/` 폴더에는 이미지와 첨부 원본을 둡니다. 옮길 때는 폴더 전체를 함께 복사하세요. 휴지통은 각 프로젝트의 `.trash/`입니다. 복구하려면 파일을 상위 폴더로 옮깁니다.
-- 연결한 모든 MCP 클라이언트가 허용된 프로젝트와 공통 지침을 공유합니다. 권한은 프로젝트 이름을 기준으로 보관하므로 폴더를 외부에서 교체할 때는 먼저 접근을 끄세요. 읽은 자료는 사용하는 AI 서비스로 전달될 수 있습니다. 로컬 파일은 평문이므로 기밀 자료에 유의하세요.
-- 모델은 기존 내용을 교체하거나 삭제할 수 없습니다. 사용자가 추가 권한을 허용한 프로젝트에는 새 노트도 만들 수 있습니다. 동시 추가는 병합하고, 다른 편집기와 변경이 충돌하면 별도 편집본을 남깁니다. 백업과 버전 관리는 별도로 하세요.
-- 노트당 4 MiB, 읽기 미리보기는 앞 32만 문자까지입니다. AI는 Markdown과 해당 노트에 연결된 PNG/JPEG/GIF(5 MiB 이하)를 읽습니다. PDF 원문 추출, OCR, 오디오 전사, 원격 동기화는 제공하지 않습니다.
+```chart
+Runtime (ms)
+Baseline | 12.4
+Revised | 9.6
+```
 
-## 빌드와 검증
+## Storage and privacy
 
-Windows에서 저장소를 내려받고 루트에서 다음을 실행합니다. 기본 빌드는 Windows의 .NET Framework C# 컴파일러를 사용합니다.
+- Notes live in `%LOCALAPPDATA%\AllInOneNote\Notes`. Back up this folder. Projects use `Projects/<project>/<note>.md` with attachments in `assets/`. To restore a trashed note, move it out of the project's `.trash` folder.
+- `INSTRUCTIONS.md` holds shared instructions. `.appearance.json` stores the layout and language. For a custom vault, pass the same `--vault "D:\MyNotes"` to the desktop app and MCP server.
+- Connected clients share project permissions. Clients with read access can read shared instructions, notes and linked PNG, JPEG and GIF images up to 5 MiB. A client may transmit content to its AI provider. Local files are plaintext. Turn off sharing before replacing a project folder with another of the same name.
+- Append access permits new notes, appending content, adding portfolio entries and attaching PNGs. MCP tools cannot replace or delete existing text. Add `--read-only` to a client's arguments to disable writes for that client.
+- Notes have a 4 MiB limit. The reader previews up to 320,000 characters. There is no built-in cloud sync, phone history import, PDF text extraction, OCR or transcription.
+
+## Build and test
+
+Run in PowerShell from the repository root on Windows.
 
 ```powershell
-.\build.cmd
 .\build.cmd test
 .\package.ps1
 ```
 
-결과물은 `bin/AllInOneNote.exe`와 `dist/All-in-One-Note-Windows.zip`입니다. 테스트는 `bin/` 아래 별도 저장소에서 실행됩니다. 테스트 데이터와 개인 노트는 배포 파일 목록에 포함되지 않습니다. MCP는 표준 입출력으로 통신합니다. 별도 저장 위치가 필요하면 앱과 MCP 실행 인수 모두에 `--vault "D:\MyNotes"`를 지정하세요. 동봉한 확장 패키지는 기본 경로용입니다.
+The build uses the .NET Framework C# compiler. The executable is in `bin/` and distribution ZIPs are in `dist/`. Tests use temporary vaults under `bin/`. They cover local MCP calls, permissions, concurrent edits, rendering, portfolio export and the four UI languages. The packaging script includes only explicit distribution files.
 
-읽기 도구는 `list_projects`, `read_instructions`, `list_notes`, `search_notes`, `read_note`, `read_image`입니다. 쓰기 도구는 `append_note`, `record_portfolio`, `attach_png`입니다. 이미지 입력은 호스트가 PNG를 전달할 수 있어야 합니다. 로컬 프로토콜과 UI 자동 검사를 수행했습니다. 각 AI 제품의 실제 계정에서 확장 설치나 호출 성공을 보장하지 않습니다.

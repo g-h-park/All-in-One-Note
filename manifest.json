@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "all-in-one-note",
   "display_name": "All in One Note",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Read shared local Markdown notes and append excerpts only on user request.",
   "author": {
     "name": "All in One Note contributors"

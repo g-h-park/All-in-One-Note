@@ -65,16 +65,19 @@ namespace AllInOneNote {
         }
     }
     public sealed class Record {
-        public const string Prefix="이력 · ";
+        public static string Prefix {get{return L.T("이력 · ");}}
+        public static bool IsEntry(string name) {
+            return name.StartsWith(@"이력 · ",StringComparison.Ordinal) || name.StartsWith("CV · ",StringComparison.Ordinal);
+        }
         public readonly string Project,Note;
         public Record(string p,string n){Project=p;Note=n;}
         public static IEnumerable<Record> All(Vault v) {
             foreach(var p in v.Projects()) foreach(var n in v.Notes(p))
-                if(n.StartsWith(Prefix,StringComparison.Ordinal))yield return new Record(p,n);
+                if(IsEntry(n))yield return new Record(p,n);
         }
         public static string Template(string kind,string period,string role,string work,string results,string source,string details) {
-            return "**구분**  "+kind+"\n\n**기간**  "+period+"\n\n**역할**  "+role+
-                "\n\n### 기여 및 방법\n\n"+work+"\n\n### 성과와 한계\n\n"+results+"\n\n**출처**  "+source+"\n\n"+details;
+            return L.T("**구분**  ")+kind+L.T("\n\n**기간**  ")+period+L.T("\n\n**역할**  ")+role+
+                L.T("\n\n### 기여 및 방법\n\n")+work+L.T("\n\n### 성과와 한계\n\n")+results+L.T("\n\n**출처**  ")+source+"\n\n"+details;
         }
         static string Escape(string value){return WebUtility.HtmlEncode(value);}
         static string Rich(string value) {
@@ -117,7 +120,7 @@ namespace AllInOneNote {
                             html.Append(Picture(File.ReadAllBytes(path),mime,m.Groups[1].Value));continue;
                         }
                     } catch(IOException) {} catch(ArgumentException) {}
-                    html.Append("<p>[이미지 제외] "+Escape(m.Groups[1].Value)+"</p>");continue;
+                    html.Append(L.T("<p>[이미지 제외] ")+Escape(m.Groups[1].Value)+"</p>");continue;
                 }
                 if(s.StartsWith("#"))html.Append("<h3>"+Rich(s.TrimStart('#',' '))+"</h3>");
                 else html.Append("<p>"+Rich(s)+"</p>");
@@ -126,7 +129,7 @@ namespace AllInOneNote {
             html.Append("</article>");
         }
         public static string Export(Vault v,IEnumerable<Record> selected,string name) {
-            var html=new StringBuilder(@"<!doctype html><html lang='ko'><meta charset='utf-8'>
+            var html=new StringBuilder(@"<!doctype html><html lang='"+L.Code+@"'><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
 <meta http-equiv=""Content-Security-Policy"" content=""default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'"">
 <title>Portfolio</title><style>
@@ -145,9 +148,9 @@ img{max-width:100%;max-height:470px}figure{margin:16px 0;break-inside:avoid}tr{b
     public sealed partial class Desk {
         void PortfolioDialog() {
             Save();
-            var form=new StackPanel();var dlg=Dialog("포트폴리오 · CV",580,form);
-            form.Children.Add(new TextBlock{Text="내보낼 이력을 선택하세요. 다른 프로젝트의 이력도 함께 볼 수 있습니다.",Foreground=muted,TextWrapping=TextWrapping.Wrap});
-            var title=new TextBox{Text="Portfolio",BorderThickness=new Thickness(1),BorderBrush=Palette.Current.Line,Margin=new Thickness(0,14,0,12),Padding=new Thickness(9,7,9,7),ToolTip="내보낼 문서 제목 또는 이름",MaxLength=100};
+            var form=new StackPanel();var dlg=Dialog(L.T("포트폴리오 · CV"),580,form);
+            form.Children.Add(new TextBlock{Text=L.T("내보낼 이력을 선택하세요. 다른 프로젝트의 이력도 함께 볼 수 있습니다."),Foreground=muted,TextWrapping=TextWrapping.Wrap});
+            var title=new TextBox{Text="Portfolio",BorderThickness=new Thickness(1),BorderBrush=Palette.Current.Line,Margin=new Thickness(0,14,0,12),Padding=new Thickness(9,7,9,7),ToolTip=L.T("내보낼 문서 제목 또는 이름"),MaxLength=100};
             form.Children.Add(title);
             var list=new StackPanel();
             var rows=new List<CheckBox>();
@@ -155,17 +158,17 @@ img{max-width:100%;max-height:470px}figure{margin:16px 0;break-inside:avoid}tr{b
             foreach(var entry in Record.All(v)) {
                 var e=entry;
                 var row=new DockPanel {Margin=new Thickness(0,3,0,3)};
-                var show=ActionButton("열기");show.Click+=delegate {open=e;dlg.DialogResult=true;};
+                var show=ActionButton(L.T("열기"));show.Click+=delegate {open=e;dlg.DialogResult=true;};
                 DockPanel.SetDock(show,Dock.Right);row.Children.Add(show);
                 var cb=new CheckBox{Tag=e,Content=new TextBlock{Text=e.Project+"   /   "+e.Note.Substring(Record.Prefix.Length),TextWrapping=TextWrapping.Wrap,MaxWidth=382},VerticalAlignment=VerticalAlignment.Center};
                 rows.Add(cb);row.Children.Add(cb);list.Children.Add(row);
             }
-            if(rows.Count==0)list.Children.Add(new TextBlock{Text="첫 이력을 만들어 기간, 역할, 기여, 성과와 근거를 남겨 보세요.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(2,14,0,15)});
+            if(rows.Count==0)list.Children.Add(new TextBlock{Text=L.T("첫 이력을 만들어 기간, 역할, 기여, 성과와 근거를 남겨 보세요."),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(2,14,0,15)});
             form.Children.Add(new ScrollViewer{Content=list,MaxHeight=224,VerticalScrollBarVisibility=ScrollBarVisibility.Auto});
-            var status=new TextBlock{Text="선택한 노트 본문과 그림이 HTML 한 파일에 포함됩니다. 공유 전 내용을 확인하세요.",TextWrapping=TextWrapping.Wrap,FontSize=13,Foreground=muted,Margin=new Thickness(0,18,0,15)};
+            var status=new TextBlock{Text=L.T("선택한 노트 본문과 그림이 HTML 한 파일에 포함됩니다. 공유 전 내용을 확인하세요."),TextWrapping=TextWrapping.Wrap,FontSize=13,Foreground=muted,Margin=new Thickness(0,18,0,15)};
             form.Children.Add(status);
             var buttons=new WrapPanel();
-            var add=ActionButton("＋ 이력 만들기");var copy=ActionButton("Markdown 복사");var export=ActionButton("CV 내보내기",true);
+            var add=ActionButton(L.T("＋ 이력 만들기"));var copy=ActionButton(L.T("Markdown 복사"));var export=ActionButton(L.T("CV 내보내기"),true);
             bool newEntry=false;
             add.Click+=delegate {newEntry=true;dlg.DialogResult=true;};
             foreach(Button button in new[]{copy,export}) {
@@ -174,16 +177,16 @@ img{max-width:100%;max-height:470px}figure{margin:16px 0;break-inside:avoid}tr{b
                 button.Click+=delegate {
                     try {
                         var selection=rows.Where(c=>c.IsChecked==true).Select(c=>(Record)c.Tag).ToList();
-                        if(selection.Count==0){status.Text="먼저 왼쪽 체크박스에서 이력을 하나 이상 선택하세요.";return;}
+                        if(selection.Count==0){status.Text=L.T("먼저 왼쪽 체크박스에서 이력을 하나 이상 선택하세요.");return;}
                         if(!saveFile) {
                             Clipboard.SetText("# "+title.Text+"\n\n"+String.Join("\n\n",selection.Select(r=>"## "+r.Project+" / "+r.Note.Substring(Record.Prefix.Length)+"\n\n"+Vault.Read(v.Note(r.Project,r.Note)))));
-                            status.Text="선택한 이력을 복사했습니다. 이미지 파일은 HTML 내보내기에 포함됩니다.";return;
+                            status.Text=L.T("선택한 이력을 복사했습니다. 이미지 파일은 HTML 내보내기에 포함됩니다.");return;
                         }
-                        var dialog=new Microsoft.Win32.SaveFileDialog{Title="브라우저에서 열 수 있는 CV 저장",FileName="Portfolio.html",Filter="HTML (*.html)|*.html",DefaultExt=".html"};
+                        var dialog=new Microsoft.Win32.SaveFileDialog{Title=L.T("브라우저에서 열 수 있는 CV 저장"),FileName="Portfolio.html",Filter="HTML (*.html)|*.html",DefaultExt=".html"};
                         if(dialog.ShowDialog(dlg)!=true)return;
                         string html=Record.Export(v,selection,title.Text);
                         File.WriteAllText(dialog.FileName,html,Vault.Utf8);
-                        status.Text="저장 완료 · 브라우저에서 열고 Ctrl+P로 PDF를 만들 수 있습니다.";
+                        status.Text=L.T("저장 완료 · 브라우저에서 열고 Ctrl+P로 PDF를 만들 수 있습니다.");
                     } catch(Exception ex){status.Text=ex.Message;}
                 };
             }
@@ -191,9 +194,9 @@ img{max-width:100%;max-height:470px}figure{margin:16px 0;break-inside:avoid}tr{b
             if(dlg.ShowDialog()!=true)return;
             if(open!=null){search.Clear();Open(open.Project,open.Note,false);}
             else if(newEntry) {
-                string titleText=Prompt("프로젝트 또는 논문 제목","");if(titleText==null)return;
+                string titleText=Prompt(L.T("프로젝트 또는 논문 제목"),"");if(titleText==null)return;
                 string n=Record.Prefix+titleText;
-                v.CreateRecord(project,n,Record.Template("프로젝트 / 논문","","","","","",""),false);
+                v.CreateRecord(project,n,Record.Template(L.T("프로젝트 / 논문"),"","","","","",""),false);
                 search.Clear();Open(project,n,true);
             }
         }

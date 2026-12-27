@@ -23,7 +23,7 @@ namespace AllInOneNote {
         static readonly Regex ImageRx=new Regex(@"^!\[([^\]]*)\]\(assets/([^/\\)]+)\)$");
         static readonly Regex SepRx=new Regex(@"^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*$");
         static readonly Regex Header=new Regex(@"^(#{1,6})\s+(.+)$");
-        static readonly Regex Meta=new Regex(@"^\d{4}\.\d\d\.\d\d  \d\d:\d\d  ·  (AI|스크랩)");
+        static readonly Regex Meta=new Regex(@"^\d{4}\.\d\d\.\d\d  \d\d:\d\d  ·  (AI|스크랩|Clip|クリップ|摘录)");
         static void Open(string target,bool file) {
             try {
                 if(file) Process.Start("explorer.exe","/select,\""+target+"\"");
@@ -47,7 +47,7 @@ namespace AllInOneNote {
                     }
                     bool local=path!=null && File.Exists(path);
                     if(local || (Uri.TryCreate(url,UriKind.Absolute,out uri) && (uri.Scheme=="https"||uri.Scheme=="http") && !url.Contains("\""))) {
-                        var link=new Hyperlink(new Run(local?"첨부  ·  "+label:label)){Foreground=theme.Link,ToolTip=local?"폴더에서 보기":url};
+                        var link=new Hyperlink(new Run(local?L.T("첨부  ·  ")+label:label)){Foreground=theme.Link,ToolTip=local?L.T("폴더에서 보기"):url};
                         link.Click+=delegate {Open(local?path:url,local);};
                         para.Inlines.Add(link);
                     } else para.Inlines.Add(new Run(token));
@@ -78,7 +78,7 @@ namespace AllInOneNote {
                     img.EndInit(); img.Freeze();
                 }
                 var pic=new Image {Source=img,Stretch=Stretch.Uniform,StretchDirection=StretchDirection.DownOnly,MaxHeight=550,HorizontalAlignment=HorizontalAlignment.Left,
-                                   Cursor=System.Windows.Input.Cursors.Hand,ToolTip="폴더에서 원본 보기"};
+                                   Cursor=System.Windows.Input.Cursors.Hand,ToolTip=L.T("폴더에서 원본 보기")};
                 pic.MouseLeftButtonUp+=delegate {Open(path,true);};
                 doc.Blocks.Add(new BlockUIContainer(pic){Margin=new Thickness(0,4,0,8)});
                 return true;
@@ -96,8 +96,8 @@ namespace AllInOneNote {
         public static FlowDocument Render(Vault v,string project,string body) {
             var doc=new FlowDocument {PagePadding=new Thickness(0,15,8,32),FontFamily=theme.Options.Family(),
                 FontSize=size,Foreground=theme.Body,TextAlignment=TextAlignment.Left};
-            if (String.IsNullOrWhiteSpace(body)) body="아직 기록이 없습니다. 편집을 누르거나 아래에서 첫 스크랩을 추가하세요.";
-            if(body.Length>320000) body=Vault.Slice(body,0,320000)+"\n\n**긴 노트의 앞부분만 표시합니다. 편집 모드에서 전체 내용을 확인하세요.**";
+            if (String.IsNullOrWhiteSpace(body)) body=L.T("아직 기록이 없습니다. 편집을 누르거나 아래에서 첫 스크랩을 추가하세요.");
+            if(body.Length>320000) body=Vault.Slice(body,0,320000)+L.T("\n\n**긴 노트의 앞부분만 표시합니다. 편집 모드에서 전체 내용을 확인하세요.**");
             string[] lines=body.Replace("\r","").Split('\n');
             for(int i=0;i<lines.Length;i++) {
                 string s=lines[i], t=s.Trim();

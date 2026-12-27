@@ -31,7 +31,7 @@ namespace AllInOneNote {
             view.Dispatcher.Invoke(DispatcherPriority.ApplicationIdle,new Action(()=>{}));
             root.UpdateLayout();
             int width=(int)root.ActualWidth,height=(int)root.ActualHeight;
-            Check(width>760 && height>400,name+" layout");
+            Check(width>(name.StartsWith("connect-")?450:760) && height>400,name+" layout");
             var bmp=new RenderTargetBitmap(width,height,96,96,PixelFormats.Pbgra32);bmp.Render(root);
             var outp=new PngBitmapEncoder();outp.Frames.Add(BitmapFrame.Create(bmp));
             using(var file=File.Create("bin/"+name+".png"))outp.Save(file);
@@ -86,16 +86,16 @@ namespace AllInOneNote {
             var a=Palette.Current.Options;
             Check(a.Dense && a.Art==1 && a.Measure==660 && a.Size==18 && a.Leading==1.85,"typography and layout preview");
             Click(w,"Revert");
-            Check(!File.Exists(vault.LookFile) && Palette.Current.Options.Mode==0 && Palette.Current.Options.Size==16,"cancel restores defaults without writing");
+            Check(!File.Exists(vault.LookFile) && Palette.Current.Options.Mode==2 && Palette.Current.Options.Size==16,"cancel restores defaults without writing");
             Click(w,"Appearance");Click(w,"Base1");Click(w,"Swatch3");Click(w,"TypeTab");Click(w,"Orbit");Click(w,"Dense");
             ((Slider)w.FindName("Size")).Value=15;Click(w,"ApplyLook");
             a=Look.Read(vault);
             Check(a.Mode==1 && a.Accent==Look.Colors[3] && a.Dense && a.Art==1 && a.Size==15,"reload saved theme");
             ThemeFrame(w,"paper");
             Click(w,"Appearance");Click(w,"ResetLook");Click(w,"ApplyLook");
-            Check(Look.Read(vault).Accent==Look.Colors[0] && Look.Read(vault).Mode==0,"reset saved theme");
+            Check(Look.Read(vault).Accent==Look.Colors[5] && Look.Read(vault).Mode==2,"reset saved theme");
             vault.WriteLook("{bad");
-            Check(Look.Read(vault).Accent==Look.Colors[0],"invalid settings fallback");
+            Check(Look.Read(vault).Accent==Look.Colors[5],"invalid settings fallback");
             new Look{Nav="#050607",Page="#E1D1C1",Text="#002248",Face="Malgun Gothic"}.Save(vault);
             var custom=Look.Read(vault);
             Check(custom.Nav=="#050607" && custom.Page=="#E1D1C1" && custom.Face=="Malgun Gothic" &&
@@ -131,7 +131,7 @@ namespace AllInOneNote {
                 Check(Json.Serialize(call("search_notes",new {project="demo",query="근거"})).Contains("새 기록"),"search");
                 Check((bool)call("read_note",new {project="private",note="스크랩"})["isError"],"hidden project");
                 Check((bool)call("read_note",new {project="demo",note="../INSTRUCTIONS"})["isError"],"path blocked");
-                Check(Json.Serialize(call("read_instructions",new {})).Contains("가정"),"instructions");
+                Check(Json.Serialize(call("read_instructions",new {})).Contains(L.Guide(Vault.Guide).Split('\n')[0].Trim()),"instructions");
                 Check((bool)call("append_note",new {project="readonly",note="n",markdown="bad"})["isError"],"readonly project");
                 string leaf=Path.GetFileName(Directory.GetFiles(Path.Combine(root,"Projects","demo","assets")).First(f=>f.Contains("한글")));
                 Check(Json.Serialize(call("read_image",new {project="demo",note="사진",file=leaf})).Contains("image/png"),"image retrieval");
@@ -183,11 +183,11 @@ namespace AllInOneNote {
                     html.Split(new[]{"data:image/png;base64,"},StringSplitOptions.None).Length==3 && !html.Contains("AI addition"),"CV selected data, table, image, chart, safe HTML");
                 Check(Charts.Draw("TEST\nA | NaN")==null && Charts.Draw("Test\nA | -2\nB | 4")!=null,"chart validation");
                 v.Remember(Vault.DefaultProject,Vault.Welcome);
-                var app=new Application();
+                var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
                 var desk=new Desk(v,false);var window=desk.View;
                 window.ShowActivated=false;window.ShowInTaskbar=false;window.WindowStartupLocation=WindowStartupLocation.Manual;
                 window.Left=-12000;window.Top=-12000;
-                window.Show();Frame(window,"reader");Design(window,v);
+                window.Show();Frame(window,"native");Design(window,v);
                 Click(window,"Edit");
                 var editor=(TextBox)window.FindName("Editor");
                 editor.AppendText("\n\nUI 저장 확인");
@@ -197,14 +197,14 @@ namespace AllInOneNote {
                 Click(window,"Preview");
                 Check(Vault.Read(v.Note(Vault.DefaultProject,Vault.Welcome)).Contains("UI 저장 확인"),"UI save");
                 Click(window,"Instructions");Click(window,"Edit");window.Width=855;window.Height=600;Frame(window,"editor");
-                Check(editor.Text.Contains("가정"),"shared instructions");
+                Check(editor.Text.Contains(L.Guide(Vault.Guide).Split('\n')[0].Trim()),"shared instructions");
                 Click(window,"Instructions");
                 var imageDoc=Markdown.Render(v,"demo",Vault.Read(v.Note("demo","사진")));
                 Check(imageDoc.Blocks.OfType<System.Windows.Documents.BlockUIContainer>().Any(),"embedded image preview");
                 bool connected=false;
                 window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(delegate {
                     foreach(Window modal in app.Windows) if(modal.Owner==window) {
-                        connected=modal.Title.Contains("AI 연결");modal.Close();break;
+                        connected=modal.Title.Contains(L.T("AI 연결"));modal.Close();break;
                     }
                 }));
                 Click(window,"Connect");Check(connected,"connection dialog");
@@ -219,7 +219,39 @@ namespace AllInOneNote {
                 Check(chartDoc.Blocks.OfType<System.Windows.Documents.BlockUIContainer>().Count()==2,"plot and image preview");
                 var config=Json.Deserialize<Map>(desk.Config(false));
                 Check(config.ContainsKey("mcpServers") && desk.Config(true).Contains("[mcp_servers.all-in-one-note]"),"client config");
-                window.Close();app.Shutdown();
+                window.Close();
+                foreach(string code in L.Codes) {
+                    var local=Path.Combine(root,"locale-"+code);
+                    Directory.CreateDirectory(local);
+                    File.WriteAllText(Path.Combine(local,".appearance.json"),Json.Serialize(new Look{Language=code}));
+                    var store=new Vault(local);
+                    var ui=new Desk(store,false);
+                    var w=ui.View;w.ShowActivated=false;w.ShowInTaskbar=false;w.WindowStartupLocation=WindowStartupLocation.Manual;
+                    w.Left=-12000;w.Top=-12000;w.Show();
+                    Check(L.Code==code && Palette.Current.Options.Mode==2 && Palette.Current.Options.Accent=="#95E33F","startup "+code);
+                    Frame(w,code=="en"?"reader":"home-"+code);
+                    bool shown=false;
+                    w.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(delegate {
+                        foreach(Window popup in app.Windows) if(popup.Owner==w) {
+                            try {Frame(popup,"connect-"+code);shown=popup.Title.Contains(L.T("AI 연결"));}
+                            finally {popup.Close();}
+                            break;
+                        }
+                    }));
+                    Click(w,"Connect");Check(shown,"AI dialog "+code);
+                    var original=Vault.Read(store.Note(Vault.DefaultProject,Vault.Welcome));
+                    Click(w,"Appearance");ThemeFrame(w,code=="en"?"design":"settings-"+code);
+                    ui.SelectLanguage(code=="ko"?"en":"ko");
+                    Check((string)((Button)w.FindName("ApplyLook")).Content==L.T("디자인 저장"),"live language "+code);
+                    Click(w,"Revert");Check(L.Code==code,"cancel language "+code);
+                    Click(w,"Appearance");ui.SelectLanguage("en");Click(w,"ApplyLook");
+                    Check(Look.Read(store).Language=="en" && Vault.Read(store.Note(store.Projects().First(),store.Notes(store.Projects().First()).First()))==original,"save language without changing note "+code);
+                    Click(w,"Appearance");Click(w,"Base0");Click(w,"Swatch0");Click(w,"ApplyLook");
+                    Check(Look.Read(store).Mode==0 && Look.Read(store).Accent=="#2456FF","retain custom light mode "+code);
+                    w.Close();
+                }
+                Check(Record.IsEntry("CV · Paper") && Record.IsEntry("이력 · 과제"),"legacy and international CV");
+                app.Shutdown();
                 Console.WriteLine("PASS "+count);return 0;
             } catch(Exception ex) {Console.Error.WriteLine(ex.ToString());return 1;}
         }

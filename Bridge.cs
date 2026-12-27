@@ -61,10 +61,10 @@ namespace AllInOneNote {
         object Call(string name,Map args) {
             string[] visible=vault.Projects().Where(p=>vault.Access(p)>0).ToArray();
             if(name=="list_projects") return Data(visible.Select(p=>new {project=p,canAppend=!readOnly && vault.Access(p)==2}).ToArray());
-            if(visible.Length==0) return Text("All in One Note의 AI 연결에서 프로젝트 접근을 먼저 허용하세요.",true);
+            if(visible.Length==0) return Text(L.T("All in One Note의 AI 연결에서 프로젝트 접근을 먼저 허용하세요."),true);
             if(name=="read_instructions") return Page(Vault.Read(vault.Instructions),args);
             string project=Get(args,"project");
-            if(!visible.Contains(project)) return Text("Project not shared. Check AI 연결.",true);
+            if(!visible.Contains(project)) return Text(L.T("Project not shared. Check AI 연결."),true);
             if(name=="list_notes") return Data(vault.Notes(project));
             if(name=="search_notes") {
                 string q=Get(args,"query");
@@ -142,7 +142,7 @@ namespace AllInOneNote {
             Map p=request.ContainsKey("params")?request["params"] as Map:new Map();
             if(p==null) return Failure(id,-32602,"Invalid params");
             object result;
-            var info=new {name="all-in-one-note",version="0.3.0"};
+            var info=new {name="all-in-one-note",version="0.4.0"};
             var capabilities=new {tools=new {listChanged=false}};
             switch(method) {
                 case "initialize":

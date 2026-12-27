@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "all-in-one-note",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Use local Markdown research notes and shared instructions on Windows. Append only on explicit request.",
   "author": {
     "name": "All in One Note contributors"

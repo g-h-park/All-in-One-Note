@@ -50,7 +50,7 @@ namespace AllInOneNote {
                 var cur=PointToClient(Cursor.Position);
                 var box=new Rectangle(Math.Max(0,Math.Min(cur.X+12,Width-285)),Math.Max(0,Math.Min(cur.Y+16,Height-48)),274,37);
                 using(var brush=new SolidBrush(Color.FromArgb(25,28,36)))g.FillRectangle(brush,box);
-                using(var font=new Font("Malgun Gothic",10)) TextRenderer.DrawText(g,"드래그하여 캡처    ·    Esc 취소",font,box,Color.White,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter);
+                using(var font=new Font("Malgun Gothic",10)) TextRenderer.DrawText(g,L.T("드래그하여 캡처    ·    Esc 취소"),font,box,Color.White,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter);
             }
         }
         public static MemoryStream Grab() {

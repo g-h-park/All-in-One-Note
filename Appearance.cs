@@ -18,8 +18,9 @@ using FilePath=System.IO.Path;
 namespace AllInOneNote {
     // Only data is stored. Fonts are selected from installed families, never loaded from a URI.
     public sealed class Look {
-        public string Accent="#2456FF", Page="", Nav="", Text="";
-        public int Mode=0, Size=16, Measure=770, Art=0;
+        public string Language=L.SystemLanguage;
+        public string Accent="#95E33F", Page="", Nav="", Text="";
+        public int Mode=2, Size=16, Measure=770, Art=0;
         public double Leading=1.75;
         public string Face="";
         public bool Dense=false;
@@ -45,6 +46,7 @@ namespace AllInOneNote {
                 if(a==null || !Valid(a.Accent) || a.Mode<0 || a.Mode>2 || a.Art<0 || a.Art>2 ||
                     a.Size<13 || a.Size>23 || !(a.Leading>=1.3 && a.Leading<=2.2) || a.Measure<520 || a.Measure>1060 ||
                     new[]{a.Nav,a.Page,a.Text}.Any(x=>x!="" && !Valid(x)))return new Look();
+                if(Array.IndexOf(L.Codes,a.Language)<0)a.Language=L.SystemLanguage;
                 if(!SafeFont(a.Face)) a.Face="";
                 return a;
             } catch {return new Look();}
@@ -176,9 +178,9 @@ namespace AllInOneNote {
             Wire("Focus",ToggleFocus);
             Wire("Appearance",BeginLook);Wire("CancelLook",()=>EndLook(false));Wire("Revert",()=>EndLook(false));
             Wire("ApplyLook",()=>EndLook(true));
-            Wire("ResetLook",delegate {look=new Look();SyncLook();Paint();});
+            Wire("ResetLook",delegate {look=new Look{Language=look.Language};SyncLook();Paint();});
             Wire("PaletteTab",()=>DesignTab(false));Wire("TypeTab",()=>DesignTab(true));
-            Wire("Typeface",FontMenu);
+            Wire("Typeface",FontMenu);Wire("Language",LanguageMenu);
             Wire("CustomColor",()=>Choose("accent"));Wire("PageColor",()=>Choose("page"));
             Wire("NavColor",()=>Choose("nav"));Wire("TextColor",()=>Choose("text"));
             foreach(string id in new[]{"Wave","Orbit","Plain","Roomy","Dense"}) {
@@ -239,7 +241,7 @@ namespace AllInOneNote {
             if(keep) {if(!Btn("ApplyLook").IsEnabled)return;look.Save(v);}
             else look=saved;
             configuring=false;SetRail();Paint();paintDelay.Stop();RepaintNote();
-            if(keep)Toast("디자인을 저장했습니다.");
+            if(keep)Toast(L.T("디자인을 저장했습니다."));
         }
         void RepaintNote() {
             if(!editing && project!=null)Render(false,true);
@@ -256,6 +258,7 @@ namespace AllInOneNote {
             Find<ScrollViewer>("Preferences").ScrollToTop();
         }
         void Paint() {
+            ApplyLanguage();
             var p=Palette.Current=new Palette(look,false);rail=new Palette(look,true);
             p.Install(View);rail.Install(Find<Border>("Sidebar"));rail.Install(Find<Border>("Design"));
             var ff=look.Family();editor.FontFamily=ff;editor.FontSize=look.Size;TextBlock.SetLineHeight(editor,look.Size*look.Leading);
@@ -278,7 +281,7 @@ namespace AllInOneNote {
                 ring.BorderBrush=String.Equals(Look.Colors[k],look.Accent,StringComparison.OrdinalIgnoreCase)?rail.Ink:Brushes.Transparent;
             }
             Label("PageCode").Text=look.Background();Label("NavCode").Text=look.Sidebar();Label("TextCode").Text=Palette.Hex(p.Ink.Color);
-            Label("TypefaceName").Text=look.Face==""?"기본 산세리프":look.Face;Label("TypefaceName").FontFamily=ff;
+            Label("TypefaceName").Text=look.Face==""?L.T("기본 산세리프"):look.Face;Label("TypefaceName").FontFamily=ff;
             Label("SizeVal").Text=look.Size+" px";Label("MeasureVal").Text=look.Measure+" px";
             Label("LeadingVal").Text=look.Leading.ToString("0.00");
             foreach(string n in new[]{"Hue","Saturation","Brightness"})Label(n+"Val").Text=Math.Round(SliderFor(n).Value)+(n=="Hue"?"°":"%");
@@ -302,7 +305,7 @@ namespace AllInOneNote {
         void MakeChoices() {
             for(int k=0;k<3;k++) {
                 int n=k;
-                var text=new TextBlock{Text=new[]{"라이트","페이퍼","다크"}[n],FontSize=12.5,HorizontalAlignment=HorizontalAlignment.Center};
+                var text=new TextBlock{Text=new[]{L.T("라이트"),L.T("페이퍼"),L.T("다크")}[n],FontSize=12.5,HorizontalAlignment=HorizontalAlignment.Center};
                 var sample=new Border{CornerRadius=new CornerRadius(5),Background=Markdown.Color(Look.Pages[n]),Height=37,Margin=new Thickness(0,0,0,5),Padding=new Thickness(6)};
                 var pane=new DockPanel();
                 pane.Children.Add(new Border{Width=14,Background=Markdown.Color(Look.Rails[n]),CornerRadius=new CornerRadius(3)});
@@ -338,7 +341,7 @@ namespace AllInOneNote {
         }
         void FontMenu() {
             var menu=new ContextMenu{PlacementTarget=Btn("Typeface"),Placement=System.Windows.Controls.Primitives.PlacementMode.Bottom,MaxHeight=360,MinWidth=250};
-            Item(menu,"기본 산세리프",delegate {look.Face="";Paint();});
+            Item(menu,L.T("기본 산세리프"),delegate {look.Face="";Paint();});
             foreach(string n in Fonts.SystemFontFamilies.Select(f=>f.Source).Where(Look.SafeFont).OrderBy(name=>Regex.IsMatch(name,"Noto Sans KR$|Noto Serif KR$|Malgun Gothic|Pretendard|Consolas|맑은 고딕|나눔고딕")?0:1).ThenBy(x=>x)){
                 string face=n;
                 Item(menu,face,delegate {look.Face=face;Paint();});

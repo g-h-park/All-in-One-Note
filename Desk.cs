@@ -16,7 +16,7 @@ using System.Collections.Generic;
 using System.Threading;
 [assembly: AssemblyTitle("All in One Note")]
 [assembly: AssemblyProduct("All in One Note")]
-[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.4.0.0")]
 
 namespace AllInOneNote {
     public static class Program {
@@ -77,10 +77,10 @@ namespace AllInOneNote {
             Wire("Preview",()=>Mode(false));Wire("Edit",()=>Mode(true));
             Wire("More",MoreMenu);Wire("Clip",()=>ClipboardContent(false));Wire("Capture",Capture);
             Wire("Attach",delegate {
-                var dlg=new Microsoft.Win32.OpenFileDialog {Multiselect=true,Title="파일 첨부"};
+                var dlg=new Microsoft.Win32.OpenFileDialog {Multiselect=true,Title=L.T("파일 첨부")};
                 if(dlg.ShowDialog(View)==true) AttachFiles(dlg.FileNames);
             });
-            StartDesign();CreateFormats();
+            StartDesign();
             notes.SelectionChanged+=delegate {
                 if(listing || notes.SelectedItem==null)return;
                 string selected=(string)((ListBoxItem)notes.SelectedItem).Tag;
@@ -116,7 +116,7 @@ namespace AllInOneNote {
                 HwndSource.FromHwnd(handle).AddHook(Hook);
                 hotV=Snip.RegisterHotKey(handle,1,0x4003,0x56);
                 hotS=Snip.RegisterHotKey(handle,2,0x4003,0x53);
-                if(!hotV || !hotS) Toast("다른 앱에서 사용 중인 단축키가 있습니다. 하단 버튼을 이용하세요.");
+                if(!hotV || !hotS) Toast(L.T("다른 앱에서 사용 중인 단축키가 있습니다. 하단 버튼을 이용하세요."));
             };
             var available=v.Projects();
             string[] session=File.Exists(v.SessionFile)?Vault.Read(v.SessionFile).Split('\n'):new string[0];
@@ -130,7 +130,7 @@ namespace AllInOneNote {
             return first;
         }
         void Error(Exception ex) {
-            Label("StatusText").Text="";Label("State").Text=dirty?"저장되지 않음 · Ctrl+S로 다시 시도":"작업을 완료하지 못했습니다.";
+            Label("StatusText").Text="";Label("State").Text=dirty?L.T("저장되지 않음 · Ctrl+S로 다시 시도"):L.T("작업을 완료하지 못했습니다.");
             MessageBox.Show(View,ex.Message,"All in One Note",MessageBoxButton.OK,MessageBoxImage.Warning);
         }
         void Run(Action task) {
@@ -153,12 +153,12 @@ namespace AllInOneNote {
         }
         void Status() {
             string time=stamp.ToLocalTime().ToString("yyyy.MM.dd   HH:mm");
-            Label("State").Text=time+"   ·   "+editor.Text.Length.ToString("N0")+"자";
-            Label("StatusText").Text=dirty?"저장 중":"저장됨";
+            Label("State").Text=time+"   ·   "+editor.Text.Length.ToString("N0")+L.T("자");
+            Label("StatusText").Text=dirty?L.T("저장 중"):L.T("저장됨");
         }
         void AccessLabel() {
             int level=v.Access(project);
-            Label("Access").Text=new[]{"꺼짐","읽기","읽기 + 추가"}[level];
+            Label("Access").Text=new[]{L.T("꺼짐"),L.T("읽기"),L.T("읽기 + 추가")}[level];
             Label("Access").Foreground=level>0?rail.Link:rail.Dim;
         }
         void RefreshList() {
@@ -177,7 +177,7 @@ namespace AllInOneNote {
                     }
                     var panel=new DockPanel();
                     var mark=new System.Windows.Shapes.Path{
-                        Data=Geometry.Parse(n.StartsWith(Record.Prefix)?"M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7 M3 12Q12 16 21 12 M12 13V16":"M6 3H14L19 8V19Q19 21 17 21H6Q4 21 4 19V5Q4 3 6 3Z M14 3V8H19 M8 12H15 M8 16H13"),
+                        Data=Geometry.Parse(Record.IsEntry(n)?"M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7Z M8 7V5Q8 3 10 3H14Q16 3 16 5V7 M3 12Q12 16 21 12 M12 13V16":"M6 3H14L19 8V19Q19 21 17 21H6Q4 21 4 19V5Q4 3 6 3Z M14 3V8H19 M8 12H15 M8 16H13"),
                         Stroke=n==note?rail.Link:rail.Dim, StrokeThickness=1.85,StrokeLineJoin=PenLineJoin.Round,StrokeStartLineCap=PenLineCap.Round,StrokeEndLineCap=PenLineCap.Round };
                     var glyph=new Canvas{Width=24,Height=24};glyph.Children.Add(mark);
                     panel.Children.Add(new Viewbox{Child=glyph,Width=18,Height=18,Margin=new Thickness(0,look.Dense?1:2,10,0),VerticalAlignment=VerticalAlignment.Top});
@@ -190,7 +190,7 @@ namespace AllInOneNote {
                     if(n==note)notes.SelectedItem=row;
                 }
                 Show("NoMatch",notes.Items.Count==0);
-                Label("ListLabel").Text=q==""?"최근 노트":"검색 결과";Label("Count").Text=notes.Items.Count.ToString();
+                Label("ListLabel").Text=q==""?L.T("최근 노트"):L.T("검색 결과");Label("Count").Text=notes.Items.Count.ToString();
             } finally {listing=false;}
         }
         void LoadBody(string value,bool tail=false) {
@@ -211,10 +211,10 @@ namespace AllInOneNote {
                 project=p;note=n;source.Clear();
                 if(n!=null){lastNote=n;v.Remember(p,n);}
                 Label("ProjectTitle").Text=project;
-                Label("Title").Text=note??"공통 지침";
-                Label("Crumb").Text=note==null?"공통 지침":project;
-                Label("Title").ToolTip=note??"공통 지침";FitArt();
-                View.Title=(note??"공통 지침")+"  —  All in One Note";
+                Label("Title").Text=note??L.T("공통 지침");
+                Label("Crumb").Text=note==null?L.T("공통 지침"):project;
+                Label("Title").ToolTip=note??L.T("공통 지침");FitArt();
+                View.Title=(note??L.T("공통 지침"))+"  —  All in One Note";
                 Btn("Instructions").Background=note==null?rail.Highlight:Brushes.Transparent;
                 Btn("More").IsEnabled=note!=null;
                 Show("Tray",note!=null);
@@ -259,9 +259,9 @@ namespace AllInOneNote {
             dirty=false;
             if(conflict!=null) {
                 Open(project,conflict,true);
-                Toast("외부 수정이 있어 편집본을 별도 노트로 보존했습니다.");return;
+                Toast(L.T("외부 수정이 있어 편집본을 별도 노트로 보존했습니다."));return;
             }
-            if(saved!=text) {LoadBody(saved);Toast("AI가 새로 추가한 내용도 함께 저장했습니다.");}
+            if(saved!=text) {LoadBody(saved);Toast(L.T("AI가 새로 추가한 내용도 함께 저장했습니다."));}
             else {baseline=saved;stamp=File.GetLastWriteTimeUtc(Current);Status();}
             RefreshList();
         }
@@ -275,7 +275,7 @@ namespace AllInOneNote {
                 bool tail=file.StartsWith(baseline,StringComparison.Ordinal);
                 LoadBody(file);
                 if(!editing)Render(tail);
-                Toast("외부에서 변경된 기록을 불러왔습니다.");
+                Toast(L.T("외부에서 변경된 기록을 불러왔습니다."));
             }
             var dir=Directory.GetLastWriteTimeUtc(v.Project(project));
             if(dir!=folderStamp){folderStamp=dir;RefreshList();}
@@ -285,7 +285,7 @@ namespace AllInOneNote {
             if(msg==0x0312) {
                 handled=true;
                 View.Dispatcher.BeginInvoke(new Action(()=>Run(delegate {
-                    if(note==null){Toast("노트를 선택한 후 다시 시도하세요.");return;}
+                    if(note==null){Toast(L.T("노트를 선택한 후 다시 시도하세요."));return;}
                     if(w.ToInt32()==1)ClipboardContent(false);else Capture();
                 })));
             }

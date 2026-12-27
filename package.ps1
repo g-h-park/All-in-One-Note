@@ -30,6 +30,7 @@ Write-AllInOneNoteBundle 'All-in-One-Note-Claude.mcpb' @{
 Write-AllInOneNoteBundle 'All-in-One-Note-Windows.zip' @{
     'AllInOneNote.exe'='bin/AllInOneNote.exe'
     'README.md'='README.md'
+    'README.ko.md'='README.ko.md'
     'reader.png'='reader.png'
     'design.png'='design.png'
     'AI/All-in-One-Note-ChatGPT.zip'='dist/All-in-One-Note-ChatGPT.zip'
