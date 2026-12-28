@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 using Map=System.Collections.Generic.Dictionary<string,object>;
 
 namespace AllInOneNote {
-    public static class Tests {
+    public static partial class Tests {
         static int count;
         static readonly JavaScriptSerializer Json=new JavaScriptSerializer();
         static void Check(bool ok,string what) {
@@ -154,6 +154,7 @@ namespace AllInOneNote {
                 Console.OutputEncoding=Encoding.UTF8;
                 string root=Path.GetFullPath("bin/test-"+Guid.NewGuid().ToString("N").Substring(0,8));
                 var v=new Vault(root);
+                VerifyUpdates(root);
                 Check(v.Projects().Length==1 && v.Access(Vault.DefaultProject)==0,"private by default");
                 foreach(string name in new[]{"..","COm1","C:foo","Lpt2.txt","../x","file:ads","end.","a/b","AUX","a\\b",".trash","bad~1"})
                     Invalid(()=>Vault.Name(name),"reject "+name);
@@ -239,6 +240,7 @@ namespace AllInOneNote {
                         }
                     }));
                     Click(w,"Connect");Check(shown,"AI dialog "+code);
+                    UpdateDialogTest(w,app,code);
                     var original=Vault.Read(store.Note(Vault.DefaultProject,Vault.Welcome));
                     Click(w,"Appearance");ThemeFrame(w,code=="en"?"design":"settings-"+code);
                     ui.SelectLanguage(code=="ko"?"en":"ko");

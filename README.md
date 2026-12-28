@@ -2,7 +2,7 @@
 
 A Windows notebook for research with AI. Clip a paragraph, capture a diagram, and keep the source alongside it. Organize your work in local Markdown folders and turn selected project notes into a portfolio or CV.
 
-**[Download for Windows](https://github.com/g-h-park/All-in-One-Note/raw/refs/heads/main/All-in-One-Note-Windows.zip)** · [한국어 안내](README.ko.md) · v0.4.0 · Windows 10/11 · .NET Framework 4.8
+**[Download for Windows](https://github.com/g-h-park/All-in-One-Note/raw/refs/heads/main/All-in-One-Note-Windows.zip)** · [한국어 안내](README.ko.md) · v0.5.0 · Windows 10/11 · .NET Framework 4.8
 
 ![All in One Note with the default dark theme and lime accent](reader.png)
 
@@ -14,6 +14,24 @@ A Windows notebook for research with AI. Clip a paragraph, capture a diagram, an
 4. Enter a paper title, page number or link in **Source or URL**. Subsequent clips in this note include that source. Switching notes clears the field.
 
 No account or API key is required for local note-taking. A connected AI client handles summaries. The notebook does not monitor your conversations or continuously collect clipboard data.
+
+## Updates
+
+If you have v0.4 or earlier, close the app and replace `AllInOneNote.exe` once with the copy from the [Windows ZIP](https://github.com/g-h-park/All-in-One-Note/raw/refs/heads/main/All-in-One-Note-Windows.zip). Keep the same filename and location for existing MCP configurations. Use a folder where your Windows account can write files.
+
+Open **Updates** at the bottom of the sidebar. The version number shows the currently installed build until a newer one is detected.
+
+| Preference | Behavior |
+| --- | --- |
+| Check at launch and every 24 hours (default) | Show a version badge. Review the release notes and select **Install and restart** when ready. |
+| Download and install on next launch | Enable both checkboxes. A verified release is staged in the background and applied the next time you open the desktop app. Disabling this option clears the pending copy. |
+| Manual only | Turn off the first checkbox. **Check now** still works. |
+
+The updater requests `updates.json` and the Windows ZIP from this repository on `raw.githubusercontent.com` over HTTPS. GitHub receives standard request information including IP address and app version. No note content, project names or local paths are sent. The MCP server never initiates updates. Preferences and pending files live under `%LOCALAPPDATA%\AllInOneNote\Updates`, separately for each executable location.
+
+The application verifies an RSA/SHA-256 signature over the version, archive and executable hashes and release notes. It accepts only a newer version, verifies the package, and replaces only `AllInOneNote.exe`. The update signature is separate from Windows Authenticode. The portable EXE has no Authenticode signature. Get your first copy from this repository.
+
+The updater tries to restore the previous executable if the new process fails to start or exits before reporting readiness. It cannot diagnose every failure after launch. If updating fails, close clients using the executable, check write access, and retry or download the ZIP manually. Restart connected MCP clients to use the new binary. Separately installed Claude and ChatGPT extensions have their own copies and require separate updates.
 
 ## Choose your language and theme
 
@@ -104,3 +122,9 @@ Run in PowerShell from the repository root on Windows.
 
 The build uses the .NET Framework C# compiler. The executable is in `bin/` and distribution ZIPs are in `dist/`. Tests use temporary vaults under `bin/`. They cover local MCP calls, permissions, concurrent edits, rendering, portfolio export and the four UI languages. The packaging script includes only explicit distribution files.
 
+
+### Publishing a portable update
+
+For maintainers, bump the version in the app, manifests and both guides. Build, test and package the same binaries. Run `.\Sign-Update.ps1 -KeyPath <protected-key-path> -Notes "One line of changes"` using the original Windows signing identity. Publish `updates.json` and `dist/All-in-One-Note-Windows.zip` together at the repository root alongside source changes. Verify both against the embedded public key. A rebuild has different bytes and needs a new signature.
+
+Only the public verification key belongs in the repository. Keep the DPAPI-protected private key outside it. Losing the key or access to the original signing profile requires a manual upgrade to a build with a new trust anchor. Forks must configure their own feed, keys and initial distribution.

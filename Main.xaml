@@ -185,6 +185,13 @@
      <Button Name="Appearance" Style="{StaticResource RailButton}" ToolTip="{DynamicResource Ui10}">
       <DockPanel><Viewbox Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M13 21A9.2 9.2 0 1 1 21 12Q21 15 18 15H15Q13 15 14 17Q16 21 13 21Z M7 12h.5 M10 8h.5 M15 8h.5 M17 11h.5" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox><TextBlock Text="{DynamicResource Ui11}"/><Ellipse Width="13" Height="13" Fill="{DynamicResource Accent}" HorizontalAlignment="Right"/></DockPanel>
      </Button>
+     <Button Name="Updates" Style="{StaticResource RailButton}" Height="34">
+      <DockPanel>
+       <TextBlock Name="UpdateVersion" DockPanel.Dock="Right" FontSize="12" FontWeight="SemiBold"/>
+       <Viewbox Width="18" Height="18" Margin="0,0,12,0"><Canvas Width="24" Height="24"><Path Data="M20 10A8 8 0 1 0 19 16 M20 4V10H14 M12 8V16 M9 13L12 16L15 13" Stroke="{DynamicResource Body}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox>
+       <TextBlock Name="UpdateTitle"/>
+      </DockPanel>
+     </Button>
     </StackPanel>
    </Grid>
   </Border>

@@ -16,7 +16,7 @@ using System.Collections.Generic;
 using System.Threading;
 [assembly: AssemblyTitle("All in One Note")]
 [assembly: AssemblyProduct("All in One Note")]
-[assembly: AssemblyVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.5.0.0")]
 
 namespace AllInOneNote {
     public static class Program {
@@ -27,9 +27,24 @@ namespace AllInOneNote {
                 int k=Array.IndexOf(args,"--vault");
                 var vault=new Vault(k>=0?args[k+1]:Vault.DefaultRoot);
                 if(server) {new Bridge(vault,args.Contains("--read-only")).Serve();return 0;}
+                bool restarting=Environment.GetEnvironmentVariable("ALLINONENOTE_RESTART")!=null;
+                if(!restarting) {
+                    try {if(new UpdateCache(UpdateCache.DefaultFolder).TryInstall(vault.Root))return 0;}
+                    catch {MessageBox.Show(UpdateText.Failed,"All in One Note");}
+                }
                 var app=new Application();
                 var desk=new Desk(vault,true);
-                return app.Run(desk.View);
+                desk.View.ContentRendered+=delegate {Release.SignalReady();};
+                int exit=app.Run(desk.View);
+                if(desk.Pending!=null) {
+                    try {desk.Pending.Install(desk.PendingImage,vault.Root);}
+                    catch {
+                        MessageBox.Show(UpdateText.Failed,"All in One Note");
+                        if(File.Exists(Release.Executable))Process.Start(Release.StartInfo(Release.Executable,vault.Root));
+                        return 1;
+                    }
+                }
+                return exit;
             } catch(Exception ex) {
                 if(!server) MessageBox.Show(ex.Message,"All in One Note",MessageBoxButton.OK,MessageBoxImage.Error);
                 return 1;
@@ -80,7 +95,7 @@ namespace AllInOneNote {
                 var dlg=new Microsoft.Win32.OpenFileDialog {Multiselect=true,Title=L.T("파일 첨부")};
                 if(dlg.ShowDialog(View)==true) AttachFiles(dlg.FileNames);
             });
-            StartDesign();
+            StartDesign();StartUpdates(hotkeys);
             notes.SelectionChanged+=delegate {
                 if(listing || notes.SelectedItem==null)return;
                 string selected=(string)((ListBoxItem)notes.SelectedItem).Tag;

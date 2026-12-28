@@ -11,3 +11,8 @@ INSTRUCTIONS.md
 .last
 .lock
 .appearance.json
+
+*.dpapi
+*.pfx
+*.pem
+*.bak

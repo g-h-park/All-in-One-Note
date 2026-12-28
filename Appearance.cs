@@ -260,6 +260,7 @@ namespace AllInOneNote {
         void Paint() {
             ApplyLanguage();
             var p=Palette.Current=new Palette(look,false);rail=new Palette(look,true);
+            UpdateLabels();
             p.Install(View);rail.Install(Find<Border>("Sidebar"));rail.Install(Find<Border>("Design"));
             var ff=look.Family();editor.FontFamily=ff;editor.FontSize=look.Size;TextBlock.SetLineHeight(editor,look.Size*look.Leading);
             Label("Title").FontFamily=ff;Label("Title").FontSize=Math.Max(28,Math.Min(37,look.Size+16));

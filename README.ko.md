@@ -2,13 +2,25 @@
 
 논문과 AI 답변에서 문장과 그림을 모으고 프로젝트별 이력을 CV로 정리하는 Windows 메모장입니다. 여러 AI 앱이 동일한 Markdown, 첨부 이미지, 공통 지침을 참고할 수 있습니다.
 
-[Windows용 ZIP 다운로드](https://github.com/g-h-park/All-in-One-Note/raw/refs/heads/main/All-in-One-Note-Windows.zip) · Windows 10/11 · .NET Framework 4.8 · 한국어 · English · 日本語 · 简体中文 · v0.4.0
+[Windows용 ZIP 다운로드](https://github.com/g-h-park/All-in-One-Note/raw/refs/heads/main/All-in-One-Note-Windows.zip) · Windows 10/11 · .NET Framework 4.8 · 한국어 · English · 日本語 · 简体中文 · v0.5.0
 
 ![All in One Note 읽기 화면](reader.png)
 
 [English](README.md)
 
 GitHub에서 **Code → Download ZIP**으로 내려받은 경우 전체 ZIP을 풀고 그 안의 **All-in-One-Note-Windows.zip**도 풀어 **AllInOneNote.exe**를 실행합니다.
+
+## 업데이트
+
+v0.4 이하를 쓰고 있다면 메모장을 종료하고 Windows ZIP 안의 `AllInOneNote.exe`를 기존 위치에 한 번 교체하세요. 같은 이름과 위치를 유지하면 Codex 실행 경로를 다시 지정할 필요가 없습니다. 쓰기 권한이 있는 폴더에서 사용하세요.
+
+- **기본 설정**은 앱을 시작할 때와 24시간마다 새 버전을 확인합니다. 왼쪽 아래 **업데이트 → 지금 확인**에서 변경 사항을 확인하고 **설치 후 다시 시작**을 누를 수 있습니다.
+- **자동 다운로드 후 다음 실행 시 설치**를 켜려면 두 항목을 모두 체크하세요. 새 버전이 있으면 검증한 파일을 미리 내려받아 다음에 앱을 열 때 설치합니다. 두 번째 항목을 끄면 대기 중인 파일을 삭제합니다.
+- **수동 확인**만 원한다면 첫 번째 항목을 끄세요. MCP 서버는 업데이트를 시작하지 않습니다.
+
+업데이트는 GitHub의 `raw.githubusercontent.com`에서 서명된 버전 정보와 ZIP을 가져옵니다. 요청에는 IP 주소와 앱 버전이 포함되며 노트 내용, 로컬 경로, 프로젝트 이름은 보내지 않습니다. 설정과 대기 파일은 `%LOCALAPPDATA%\AllInOneNote\Updates` 아래에 실행 파일 위치별로 저장합니다.
+
+업데이트 서명과 ZIP 및 실행 파일의 SHA-256을 확인한 뒤 앱 실행 파일만 바꿉니다. Windows Authenticode 서명은 없습니다. 새 프로세스를 시작하지 못하거나 준비 신호 전에 종료되면 이전 실행 파일 복원을 시도합니다. 설치가 실패하면 MCP 클라이언트를 종료하고 폴더 쓰기 권한을 확인하세요. 필요하면 ZIP으로 다시 설치할 수 있습니다. 연결된 클라이언트는 재시작하세요. 별도 설치한 Claude 및 ChatGPT 확장 패키지는 개별 업데이트가 필요합니다.
 
 ## 언어와 디자인 바꾸기
 
